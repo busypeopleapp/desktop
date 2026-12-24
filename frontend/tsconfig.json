@@ -1,0 +1,13 @@
+{
+    "extends": "@busypeople/tsconfig/react.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "paths": {
+            "@bindings/*": [
+                "./bindings/github.com/busypeopleapp/desktop/internal/*"
+            ],
+            "@desktop/*": ["./src/*"]
+        }
+    },
+    "include": ["src", "bindings", "scripts", "vite.config.ts"]
+}

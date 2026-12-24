@@ -1,0 +1,14 @@
+/* web's styles for its pages (the design system's, with the classes the
+ * pages and the ui components use), and the shell's own classes. */
+@import '@busypeople/app/styles.css';
+@source "./";
+@source "../node_modules/@busypeople/ui/src";
+
+/* A window, not a web page: the page never bounces past its edges. Each
+ * scrolling area inside keeps its own scroll. */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}

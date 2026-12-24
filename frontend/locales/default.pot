@@ -1,0 +1,530 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/call-window.tsx:145
+msgid "The call couldn’t start. Try again in a moment."
+msgstr ""
+
+#: src/call-window.tsx:148
+#: src/media-blocked-dialog.tsx:68
+msgid "Close"
+msgstr ""
+
+#: src/customize-workspace.tsx:49
+msgid "These initials or this color can’t be used."
+msgstr ""
+
+#: src/customize-workspace.tsx:57
+#: src/workspace-list.tsx:305
+#: src/workspace-list.tsx:307
+msgid "Customize %s"
+msgstr ""
+
+#: src/customize-workspace.tsx:59
+msgid "How the workspace looks on the left of the window."
+msgstr ""
+
+#: src/customize-workspace.tsx:75
+msgid "Initials"
+msgstr ""
+
+#: src/customize-workspace.tsx:86
+msgid "Color"
+msgstr ""
+
+#: src/customize-workspace.tsx:105
+msgid "Default"
+msgstr ""
+
+#: src/customize-workspace.tsx:108
+#: src/sign-in.tsx:146
+#: src/sign-in.tsx:213
+msgid "Cancel"
+msgstr ""
+
+#: src/customize-workspace.tsx:111
+msgid "Save"
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:34
+msgid "macOS doesn’t allow it. Turn on BusyPeople in System Settings, Privacy & Security, then try again."
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:41
+msgid "BusyPeople can’t use your camera and microphone"
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:43
+msgid "BusyPeople can’t use your camera"
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:45
+msgid "BusyPeople can’t use your microphone"
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:47
+msgid "BusyPeople can’t share your screen"
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:48
+msgid "macOS doesn’t allow it. Turn on BusyPeople in System Settings, Privacy & Security, Screen & System Audio Recording, then quit and reopen BusyPeople."
+msgstr ""
+
+#: src/media-blocked-dialog.tsx:74
+msgid "Open System Settings"
+msgstr ""
+
+#: src/menu-bar.ts:14
+msgid "Add a workspace…"
+msgstr ""
+
+#: src/menu-bar.ts:15
+msgid "Away"
+msgstr ""
+
+#: src/menu-bar.ts:16
+msgid "Receive beta updates"
+msgstr ""
+
+#: src/menu-bar.ts:17
+msgid "Check for updates…"
+msgstr ""
+
+#: src/menu-bar.ts:18
+#: src/update-required.tsx:68
+msgid "Checking for updates…"
+msgstr ""
+
+#: src/menu-bar.ts:19
+msgid "Do not disturb"
+msgstr ""
+
+#: src/menu-bar.ts:20
+msgid "%s downloaded"
+msgstr ""
+
+#: src/menu-bar.ts:21
+msgid "Downloading BusyPeople %s…"
+msgstr ""
+
+#: src/menu-bar.ts:23
+msgid "About BusyPeople"
+msgstr ""
+
+#: src/menu-bar.ts:24
+msgid "Actual size"
+msgstr ""
+
+#: src/menu-bar.ts:25
+msgid "Bring all to front"
+msgstr ""
+
+#: src/menu-bar.ts:26
+msgid "Close window"
+msgstr ""
+
+#: src/menu-bar.ts:27
+msgid "Copy"
+msgstr ""
+
+#: src/menu-bar.ts:28
+msgid "Cut"
+msgstr ""
+
+#: src/menu-bar.ts:29
+msgid "Delete"
+msgstr ""
+
+#: src/menu-bar.ts:30
+msgid "Developer console"
+msgstr ""
+
+#: src/menu-bar.ts:31
+msgid "Edit"
+msgstr ""
+
+#: src/menu-bar.ts:32
+msgid "File"
+msgstr ""
+
+#: src/menu-bar.ts:33
+msgid "Full screen"
+msgstr ""
+
+#: src/menu-bar.ts:34
+msgid "Help"
+msgstr ""
+
+#: src/menu-bar.ts:35
+msgid "Hide BusyPeople"
+msgstr ""
+
+#: src/menu-bar.ts:36
+msgid "Hide others"
+msgstr ""
+
+#: src/menu-bar.ts:37
+msgid "Minimize"
+msgstr ""
+
+#: src/menu-bar.ts:38
+msgid "Paste"
+msgstr ""
+
+#: src/menu-bar.ts:39
+msgid "Paste and match style"
+msgstr ""
+
+#: src/menu-bar.ts:40
+msgid "Redo"
+msgstr ""
+
+#: src/menu-bar.ts:41
+msgid "Reload"
+msgstr ""
+
+#: src/menu-bar.ts:42
+msgid "Report a problem…"
+msgstr ""
+
+#: src/menu-bar.ts:43
+msgid "Select all"
+msgstr ""
+
+#: src/menu-bar.ts:44
+msgid "Services"
+msgstr ""
+
+#: src/menu-bar.ts:45
+msgid "Show all"
+msgstr ""
+
+#: src/menu-bar.ts:46
+msgid "Show the logs"
+msgstr ""
+
+#: src/menu-bar.ts:47
+msgid "Undo"
+msgstr ""
+
+#: src/menu-bar.ts:48
+msgid "View"
+msgstr ""
+
+#: src/menu-bar.ts:49
+msgid "BusyPeople website"
+msgstr ""
+
+#: src/menu-bar.ts:50
+msgid "Window"
+msgstr ""
+
+#: src/menu-bar.ts:51
+msgid "Zoom"
+msgstr ""
+
+#: src/menu-bar.ts:52
+msgid "Zoom in"
+msgstr ""
+
+#: src/menu-bar.ts:53
+msgid "Zoom out"
+msgstr ""
+
+#: src/menu-bar.ts:56
+msgctxt "call-notification"
+msgid "Answer"
+msgstr ""
+
+#: src/menu-bar.ts:57
+msgid "Decline"
+msgstr ""
+
+#: src/menu-bar.ts:58
+msgid "Reply"
+msgstr ""
+
+#: src/menu-bar.ts:59
+msgid "Message"
+msgstr ""
+
+#: src/menu-bar.ts:61
+msgid "Online"
+msgstr ""
+
+#: src/menu-bar.ts:62
+msgid "Open BusyPeople"
+msgstr ""
+
+#: src/menu-bar.ts:63
+msgid "Pause notifications"
+msgstr ""
+
+#: src/menu-bar.ts:64
+msgid "Notifications paused until tomorrow"
+msgstr ""
+
+#: src/menu-bar.ts:65
+msgid "Notifications paused until %s"
+msgstr ""
+
+#: src/menu-bar.ts:66
+msgid "For an hour"
+msgstr ""
+
+#: src/menu-bar.ts:67
+msgid "Until tomorrow"
+msgstr ""
+
+#: src/menu-bar.ts:68
+msgid "Quit BusyPeople"
+msgstr ""
+
+#: src/menu-bar.ts:69
+#: src/rail.tsx:190
+#: src/rail.tsx:196
+#: src/update-required.tsx:58
+msgid "Restart to update to %s"
+msgstr ""
+
+#: src/menu-bar.ts:70
+msgid "Resume notifications"
+msgstr ""
+
+#: src/menu-bar.ts:71
+msgid "Search BusyPeople…"
+msgstr ""
+
+#: src/menu-bar.ts:72
+msgid "Show in Dock"
+msgstr ""
+
+#: src/menu-bar.ts:73
+msgid "%s (signed out)"
+msgstr ""
+
+#: src/menu-bar.ts:74
+msgid "Open at login"
+msgstr ""
+
+#: src/menu-bar.ts:75
+msgid "Status: %s"
+msgstr ""
+
+#: src/menu-bar.ts:76
+msgid "Couldn’t check for updates"
+msgstr ""
+
+#: src/menu-bar.ts:77
+msgid "BusyPeople is up to date"
+msgstr ""
+
+#: src/rail.tsx:52
+msgid "Workspaces"
+msgstr ""
+
+#: src/rail.tsx:70
+#: src/workspace-list.tsx:301
+msgid "Signed out"
+msgstr ""
+
+#: src/rail.tsx:80
+msgid "%s, %d unread"
+msgid_plural "%s, %d unread"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rail.tsx:176
+#: src/rail.tsx:178
+#: src/sign-in.tsx:78
+#: src/workspace-list.tsx:224
+msgid "Add a workspace"
+msgstr ""
+
+#: src/rail.tsx:189
+msgid "A new version of BusyPeople is ready."
+msgstr ""
+
+#: src/rail.tsx:213
+#: src/rail.tsx:215
+msgid "Manage workspaces"
+msgstr ""
+
+#: src/shell.tsx:392
+msgid "No workspace at this address."
+msgstr ""
+
+#: src/shell.tsx:395
+msgid "This version of BusyPeople can’t connect to this workspace’s server. Update the app, or ask your administrator to update the server."
+msgstr ""
+
+#: src/shell.tsx:402
+msgid "This workspace needs BusyPeople %s or later. Update the app, then try again."
+msgstr ""
+
+#: src/shell.tsx:406
+msgid "This workspace needs a newer version of BusyPeople. Update the app, then try again."
+msgstr ""
+
+#: src/shell.tsx:411
+msgid "The sign-in was refused or took too long. Try again."
+msgstr ""
+
+#: src/shell.tsx:413
+msgid "Something went wrong: %s"
+msgstr ""
+
+#: src/sign-in.tsx:75
+msgid "Enter the address of your workspace. You sign in in your browser, with your second factor."
+msgstr ""
+
+#: src/sign-in.tsx:78
+#: src/workspace-list.tsx:167
+msgid "Sign in"
+msgstr ""
+
+#: src/sign-in.tsx:81
+msgid "Workspace address"
+msgstr ""
+
+#: src/sign-in.tsx:112
+msgid "Like example.busypeople.app, or team.example.org on your own server."
+msgstr ""
+
+#: src/sign-in.tsx:125
+msgid "Continue in the browser"
+msgstr ""
+
+#: src/sign-in.tsx:135
+msgid "Create a workspace"
+msgstr ""
+
+#: src/sign-in.tsx:168
+msgid "Sign in to your workspace in the browser, then click “Open BusyPeople”."
+msgstr ""
+
+#: src/sign-in.tsx:171
+msgid "Continue in your browser"
+msgstr ""
+
+#: src/sign-in.tsx:204
+msgid "Open the browser again"
+msgstr ""
+
+#: src/sign-in.tsx:265
+msgid "Chats, calendar, projects and pages, in one place."
+msgstr ""
+
+#: src/sign-in.tsx:270
+msgid "End-to-end encrypted. Several workspaces in the same app."
+msgstr ""
+
+#: src/sign-in.tsx:277
+msgid "Camille: the demo is set for 4 pm"
+msgstr ""
+
+#: src/sign-in.tsx:279
+msgid "general"
+msgstr ""
+
+#: src/sign-in.tsx:282
+msgid "9:30 – 10:00 · Video call"
+msgstr ""
+
+#: src/sign-in.tsx:284
+msgid "Daily stand-up"
+msgstr ""
+
+#: src/sign-in.tsx:287
+msgid "APP-12 · In progress"
+msgstr ""
+
+#: src/sign-in.tsx:289
+msgid "iOS and Android mockups"
+msgstr ""
+
+#: src/update-required.tsx:69
+msgid "Downloading %s…"
+msgstr ""
+
+#: src/update-required.tsx:84
+msgid "Check for updates"
+msgstr ""
+
+#: src/update-required.tsx:116
+msgid "Update BusyPeople"
+msgstr ""
+
+#: src/update-required.tsx:120
+msgid "%s needs BusyPeople %s or later. This is version %s."
+msgstr ""
+
+#: src/update-required.tsx:126
+msgid "%s needs a newer version of BusyPeople. This is version %s."
+msgstr ""
+
+#: src/update-required.tsx:134
+msgid "No newer version is available yet. Try again later, or ask your administrator."
+msgstr ""
+
+#: src/update-required.tsx:141
+msgid "The update failed. Check again."
+msgstr ""
+
+#: src/update-required.tsx:146
+msgid "This copy of BusyPeople doesn’t update itself: install the latest version."
+msgstr ""
+
+#: src/update-required.tsx:161
+msgid "Try again"
+msgstr ""
+
+#: src/workspace-list.tsx:120
+msgid "Your workspaces"
+msgstr ""
+
+#: src/workspace-list.tsx:145
+msgid "Sign out"
+msgstr ""
+
+#: src/workspace-list.tsx:151
+msgid "Open"
+msgstr ""
+
+#: src/workspace-list.tsx:161
+msgid "Remove"
+msgstr ""
+
+#: src/workspace-list.tsx:186
+msgid "At startup"
+msgstr ""
+
+#: src/workspace-list.tsx:201
+msgid "Open the last one used"
+msgstr ""
+
+#: src/workspace-list.tsx:205
+msgid "Open %s"
+msgstr ""
+
+#: src/workspace-list.tsx:273
+msgid "Reorder %s"
+msgstr ""
+
+#: src/workspace-list.tsx:298
+msgid "Needs a newer version of BusyPeople"
+msgstr ""
+
+#: src/workspace-list.tsx:300
+msgid "Signed in as %s"
+msgstr ""
+
+#: src/workspace/notification-actions.ts:83
+msgid "Your reply wasn’t sent"
+msgstr ""

@@ -1,0 +1,111 @@
+# Pull request checks: lint, test and build the app. The rulesets of main
+# and next require the `checks` job only, which sums up the others.
+#
+# - lint: `make lint` on macOS, the app's first platform, so its
+#   darwin-only files (cgo) are linted too.
+# - test: the Go tests on macOS and on Linux.
+# - build: the macOS bundle on macOS; Linux natively and Windows cross-built
+#   (Wails needs no cgo there) on Linux. The page is built first, every
+#   time (see `make build`). The builds are kept a week, unsigned, to try a
+#   pull request.
+#
+# macOS runners are the scarcest: only lint, one test run and one build use
+# them.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: make lint
+      # Formatting and tidying must leave nothing to commit.
+      - run: git diff --exit-code
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      # The packages that embed the page need its folder.
+      - run: make generate
+      - if: runner.os != 'Linux'
+        run: make test
+      # On Linux, with a session bus: the idle tests fake the desktop's
+      # services there.
+      - if: runner.os == 'Linux'
+        run: dbus-run-session -- make test
+
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: make build
+      # A zip keeps the bundle's links and permissions.
+      - run: ditto -c -k --norsrc --noextattr --noacl --keepParent bin/BusyPeople.app bin/BusyPeople-macos.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BusyPeople-macos
+          path: bin/BusyPeople-macos.zip
+          retention-days: 7
+
+  build-linux-windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: make generate
+      - run: pnpm run build
+        working-directory: frontend
+      - run: wails3 task linux:build
+      - run: wails3 task windows:build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BusyPeople-linux-windows
+          path: |
+            bin/BusyPeople
+            bin/BusyPeople.exe
+          retention-days: 7
+
+  # On our other repositories: published versions only (exact releases into
+  # main, also versions of a commit of next into next).
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          CHECK_COMMITS: 'true'
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.base_ref == 'main' && 'release' || 'next' }}
+        run: .github/scripts/check-dependencies.sh "$MODE"
+
+  # The only check the rulesets of main and next require: succeeds when every
+  # job above succeeded.
+  checks:
+    needs: [dependencies, lint, test, build-macos, build-linux-windows]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || exit 1
+          done

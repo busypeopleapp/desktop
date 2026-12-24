@@ -1,0 +1,71 @@
+# Releases FROM (next by default, main for a hotfix) as VERSION (v1.2.3, or
+# v1.3.0-beta.1 for a beta of next), run by hand by a maintainer (Actions →
+# Release → Run workflow, or
+# gh workflow run release.yml -f version=v1.2.3 [-f from=main]):
+#   - from next: fast-forwards main to it (main only ever holds released
+#     code), and fails if main has commits next lacks (a hotfix not merged
+#     back yet: merge main into next first); a beta makes the same check but
+#     leaves main where it is;
+# then tags that commit VERSION. The tag, made with the release bot's token,
+# starts the publish workflow.
+# Last, from main (a hotfix), merges main back into next and pushes it. If
+# that fails, the release is out all the same: merge by hand after a
+# conflict, else run it again with the same inputs, which only merges.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The new version, like v1.2.3 (v1.3.0-beta.1 for a beta)
+        required: true
+        type: string
+      from:
+        description: The branch to release, next (the usual) or main (a hotfix)
+        required: true
+        type: choice
+        options: [next, main]
+        default: next
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    # The bot's key is a secret of this environment, which only next and main
+    # can use: a workflow changed on another branch can't read it.
+    environment: release-bot
+    steps:
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+          FROM: ${{ inputs.from }}
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$'; then
+            echo "version must be like v1.2.3 or v1.3.0-beta.1, not \"${VERSION}\""; exit 1
+          fi
+          case "$FROM $VERSION" in
+          main\ *-*) echo "a beta is released from next"; exit 1 ;;
+          esac
+      - id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.from }}
+          fetch-depth: 0
+      - name: Check the dependencies on our other repositories
+        run: .github/scripts/check-dependencies.sh release
+      - env:
+          VERSION: ${{ inputs.version }}
+          FROM: ${{ inputs.from }}
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BOT: ${{ steps.bot.outputs.app-slug }}
+        run: .github/scripts/release.sh

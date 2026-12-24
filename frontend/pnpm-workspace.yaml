@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: '10'
+    '@typescript-eslint/typescript-estree>typescript': '6'
+    '@typescript-eslint/utils>typescript': '6'
+    '@typescript-eslint/project-service>typescript': '6'
+    '@typescript-eslint/tsconfig-utils>typescript': '6'
+# Our own packages, released with web: no waiting period for them.
+minimumReleaseAgeExclude:
+  - '@busypeople/*'

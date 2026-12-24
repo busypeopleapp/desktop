@@ -1,0 +1,40 @@
+# Go (go.mod's version) and the wails3 CLI of go.mod's Wails, Node
+# (frontend/.nvmrc) and the pnpm of frontend/package.json's packageManager,
+# the pnpm store cached by lockfile, then the Go modules and the frontend's
+# packages. On Linux, the system libraries Wails builds against (GTK 4 and
+# WebKitGTK 6, Wails 3's default).
+name: setup
+description: Installs Go, wails3, Node, pnpm and the dependencies
+runs:
+  using: composite
+  steps:
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends \
+          build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev dbus
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: go.mod
+    - shell: bash
+      run: |
+        go mod download
+        go install "github.com/wailsapp/wails/v3/cmd/wails3@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)"
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: frontend/.nvmrc
+    - id: pnpm
+      shell: bash
+      working-directory: frontend
+      run: |
+        npm install --global --no-audit --no-fund "$(node -p "require('./package.json').packageManager")"
+        echo "store=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm.outputs.store }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('frontend/pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+    - shell: bash
+      working-directory: frontend
+      run: pnpm install --frozen-lockfile

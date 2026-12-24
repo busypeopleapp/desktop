@@ -1,0 +1,1 @@
+refactor(frontend): restructure settings

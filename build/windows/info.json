@@ -1,0 +1,17 @@
+{
+	"fixed": {
+		"file_version": "0.0.1",
+		"product_version": "0.0.1"
+	},
+	"info": {
+		"0409": {
+			"FileVersion": "0.0.1",
+			"ProductVersion": "0.0.1",
+			"CompanyName": "BusyPeople",
+			"FileDescription": "BusyPeople",
+			"LegalCopyright": "© 2026 BusyPeople",
+			"ProductName": "BusyPeople",
+			"Comments": "Projects and tasks, documents, chats, calls and calendars for your team, in one place"
+		}
+	}
+}

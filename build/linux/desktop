@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=BusyPeople
+Comment=Projects and tasks, documents, chats, calls and calendars for your team, in one place
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/BusyPeople %u
+Terminal=false
+Type=Application
+Icon=BusyPeople
+Categories=Utility;
+StartupWMClass=BusyPeople
+
+MimeType=x-scheme-handler/busypeople; 

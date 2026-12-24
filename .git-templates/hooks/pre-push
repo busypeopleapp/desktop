@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Refuses pushes to main and next: every change goes through a pull request.
+# GitHub protects them too; this only fails earlier, before contacting it.
+# Also refuses release tags not named vX.Y.Z (vX.Y.Z-beta.N for a beta), the
+# version the app is built and released with. Deleting a tag is still allowed.
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+    if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/next" ]; then
+        echo "⚠️  Pushing to ${remote_ref#refs/heads/} is not allowed: push a branch and open a pull request." >&2
+        echo "    gh pr create --fill" >&2
+        exit 1
+    fi
+    case "$remote_ref" in
+        refs/tags/*)
+            tag="${remote_ref#refs/tags/}"
+            if [ "$local_sha" != "0000000000000000000000000000000000000000" ] &&
+                ! printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$'; then
+                echo "⚠️  Tag \"$tag\" is not allowed: release tags are vX.Y.Z (e.g. v0.1.0), or vX.Y.Z-beta.N for a beta." >&2
+                exit 1
+            fi
+            ;;
+    esac
+done
+
+exit 0

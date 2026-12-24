@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // The app with hot reload: Vite reloads the page on a frontend
+            // change, Wails rebuilds and restarts the app on a Go change.
+            "name": "Desktop: Dev",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make dev",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // The app under the Go debugger (breakpoints in Go), with the
+            // page from Vite and its hot reload. A Go change needs a restart
+            // (Cmd+Shift+F5).
+            "name": "Desktop: Debug Go",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/cmd/busypeople",
+            "buildFlags": "-buildvcs=false",
+            "env": {
+                "FRONTEND_DEVSERVER_URL": "http://localhost:9245"
+            },
+            "preLaunchTask": "Desktop: frontend dev server"
+        }
+    ]
+}

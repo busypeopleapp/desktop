@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules
+dist
+build/bin
+bin
+.task
+
+# Generated: `make generate` (Wails bindings of the Go services, compiled
+# translations)
+frontend/bindings
+frontend/src/generated
+
+# Editors and systems
+.DS_Store
+.idea
+# VS Code: only the shared launch and task configurations
+!.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# AI agents' local settings: only the skills link is shared
+!.claude/
+.claude/*
+!.claude/skills
+
+# Windows resources made at build time (icon, manifest, version)
+*.syso
+
+# Downloaded by build/release.sh for the Windows installer.
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe

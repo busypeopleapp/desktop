@@ -1,0 +1,3 @@
+/* The reasons macOS shows when BusyPeople asks for the camera and the microphone (Info.plist), in French. */
+"NSCameraUsageDescription" = "BusyPeople utilise votre caméra pendant les appels, quand vous l’activez.";
+"NSMicrophoneUsageDescription" = "BusyPeople utilise votre micro pendant les appels et pour les messages vocaux.";

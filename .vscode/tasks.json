@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Desktop: generate",
+            "detail": "The bindings of the Go services and the compiled translations",
+            "type": "shell",
+            "command": "make generate",
+            "problemMatcher": []
+        },
+        {
+            // Vite on Wails' port, kept running for the Go debugger.
+            "label": "Desktop: frontend dev server",
+            "type": "shell",
+            "command": "pnpm dev --port 9245 --strictPort",
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "dependsOn": "Desktop: generate",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "vite",
+                "pattern": {
+                    "regexp": "^x{0}$"
+                },
+                "background": {
+                    "activeAtBeginning": true,
+                    "beginsPattern": "tsx scripts/locales.ts compile",
+                    "endsPattern": "Local:"
+                }
+            }
+        }
+    ]
+}
