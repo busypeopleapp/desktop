@@ -4,6 +4,16 @@ BusyPeople's desktop app for macOS, Windows and Linux, built with [Wails](https:
 
 In beta: the installers for macOS, Windows and Linux are on the [releases page](https://github.com/busypeopleapp/desktop/releases). To get the next betas, turn on "Receive beta updates" in the menu of the app's icon, in the menu bar or the system tray.
 
+### Opening the beta on macOS
+
+The macOS app isn't notarized by Apple yet, so macOS blocks it the first time you open it. Once it's in your Applications folder, remove the mark macOS puts on downloaded files, then open it as usual:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/BusyPeople.app
+```
+
+This skips macOS's check of the app, so only do it with a file from the [releases page](https://github.com/busypeopleapp/desktop/releases). To make sure of it first, [check the file](RELEASING.md#check-a-releases-files). Without the terminal: try to open the app, then click "Open Anyway" in System Settings → Privacy & Security.
+
 ## How it works
 
 - **Workspaces:** added by their address (`acme.busypeople.app`). The app reads the instance's configuration there (`/.well-known/busypeople.json`, served by the web app) to find its API, then the workspace (`internal/instance`). The list is kept in `BusyPeople/workspaces.json` in the user's configuration folder (`internal/workspaces`).
