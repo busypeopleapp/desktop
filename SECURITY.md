@@ -15,4 +15,4 @@ You'll get an answer to acknowledge the report, then updates while it's being in
 
 ## Supported versions
 
-The project hasn't reached a stable release yet: only the latest version of `main` receives security fixes.
+The project hasn't reached a stable release yet: only the latest beta receives security fixes, in a new beta.

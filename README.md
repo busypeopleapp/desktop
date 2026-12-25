@@ -2,7 +2,7 @@
 
 BusyPeople's desktop app for macOS, Windows and Linux, built with [Wails](https://v3.wails.io). It shows the pages of [`@busypeople/app`](https://github.com/busypeopleapp/web) and connects to any BusyPeople instance, hosted by BusyPeople or by you.
 
-Work in progress: nothing to install yet.
+In beta: the installers for macOS, Windows and Linux are on the [releases page](https://github.com/busypeopleapp/desktop/releases). To get the next betas, turn on "Receive beta updates" in the menu of the app's icon, in the menu bar or the system tray.
 
 ## How it works
 
