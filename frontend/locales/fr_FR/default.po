@@ -182,156 +182,160 @@ msgid "Hide others"
 msgstr "Masquer les autres"
 
 #: src/menu-bar.ts:37
+msgid "Third-party licenses"
+msgstr "Licences tierces"
+
+#: src/menu-bar.ts:38
 msgid "Minimize"
 msgstr "Réduire"
 
-#: src/menu-bar.ts:38
+#: src/menu-bar.ts:39
 msgid "Paste"
 msgstr "Coller"
 
-#: src/menu-bar.ts:39
+#: src/menu-bar.ts:40
 msgid "Paste and match style"
 msgstr "Coller et adapter le style"
 
-#: src/menu-bar.ts:40
+#: src/menu-bar.ts:41
 msgid "Redo"
 msgstr "Rétablir"
 
-#: src/menu-bar.ts:41
+#: src/menu-bar.ts:42
 msgid "Reload"
 msgstr "Recharger"
 
-#: src/menu-bar.ts:42
+#: src/menu-bar.ts:43
 msgid "Report a problem…"
 msgstr "Signaler un problème…"
 
-#: src/menu-bar.ts:43
+#: src/menu-bar.ts:44
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: src/menu-bar.ts:44
+#: src/menu-bar.ts:45
 msgid "Services"
 msgstr "Services"
 
-#: src/menu-bar.ts:45
+#: src/menu-bar.ts:46
 msgid "Show all"
 msgstr "Tout afficher"
 
-#: src/menu-bar.ts:46
+#: src/menu-bar.ts:47
 msgid "Show the logs"
 msgstr "Afficher les journaux"
 
-#: src/menu-bar.ts:47
+#: src/menu-bar.ts:48
 msgid "Undo"
 msgstr "Annuler"
 
-#: src/menu-bar.ts:48
+#: src/menu-bar.ts:49
 msgid "View"
 msgstr "Présentation"
 
-#: src/menu-bar.ts:49
+#: src/menu-bar.ts:50
 msgid "BusyPeople website"
 msgstr "Site web de BusyPeople"
 
-#: src/menu-bar.ts:50
+#: src/menu-bar.ts:51
 msgid "Window"
 msgstr "Fenêtre"
 
-#: src/menu-bar.ts:51
+#: src/menu-bar.ts:52
 msgid "Zoom"
 msgstr "Zoom"
 
-#: src/menu-bar.ts:52
+#: src/menu-bar.ts:53
 msgid "Zoom in"
 msgstr "Zoom avant"
 
-#: src/menu-bar.ts:53
+#: src/menu-bar.ts:54
 msgid "Zoom out"
 msgstr "Zoom arrière"
 
-#: src/menu-bar.ts:56
+#: src/menu-bar.ts:57
 msgctxt "call-notification"
 msgid "Answer"
 msgstr "Décrocher"
 
-#: src/menu-bar.ts:57
+#: src/menu-bar.ts:58
 msgid "Decline"
 msgstr "Refuser"
 
-#: src/menu-bar.ts:58
+#: src/menu-bar.ts:59
 msgid "Reply"
 msgstr "Répondre"
 
-#: src/menu-bar.ts:59
+#: src/menu-bar.ts:60
 msgid "Message"
 msgstr "Message"
 
-#: src/menu-bar.ts:61
+#: src/menu-bar.ts:62
 msgid "Online"
 msgstr "En ligne"
 
-#: src/menu-bar.ts:62
+#: src/menu-bar.ts:63
 msgid "Open BusyPeople"
 msgstr "Ouvrir BusyPeople"
 
-#: src/menu-bar.ts:63
+#: src/menu-bar.ts:64
 msgid "Pause notifications"
 msgstr "Suspendre les notifications"
 
-#: src/menu-bar.ts:64
+#: src/menu-bar.ts:65
 msgid "Notifications paused until tomorrow"
 msgstr "Notifications suspendues jusqu’à demain"
 
-#: src/menu-bar.ts:65
+#: src/menu-bar.ts:66
 msgid "Notifications paused until %s"
 msgstr "Notifications suspendues jusqu’à %s"
 
-#: src/menu-bar.ts:66
+#: src/menu-bar.ts:67
 msgid "For an hour"
 msgstr "Pendant une heure"
 
-#: src/menu-bar.ts:67
+#: src/menu-bar.ts:68
 msgid "Until tomorrow"
 msgstr "Jusqu’à demain"
 
-#: src/menu-bar.ts:68
+#: src/menu-bar.ts:69
 msgid "Quit BusyPeople"
 msgstr "Quitter BusyPeople"
 
-#: src/menu-bar.ts:69 src/rail.tsx:190 src/rail.tsx:196
+#: src/menu-bar.ts:70 src/rail.tsx:190 src/rail.tsx:196
 #: src/update-required.tsx:58
 msgid "Restart to update to %s"
 msgstr "Redémarrer pour passer à la version %s"
 
-#: src/menu-bar.ts:70
+#: src/menu-bar.ts:71
 msgid "Resume notifications"
 msgstr "Reprendre les notifications"
 
-#: src/menu-bar.ts:71
+#: src/menu-bar.ts:72
 msgid "Search BusyPeople…"
 msgstr "Rechercher dans BusyPeople…"
 
-#: src/menu-bar.ts:72
+#: src/menu-bar.ts:73
 msgid "Show in Dock"
 msgstr "Afficher dans le Dock"
 
-#: src/menu-bar.ts:73
+#: src/menu-bar.ts:74
 msgid "%s (signed out)"
 msgstr "%s (déconnecté)"
 
-#: src/menu-bar.ts:74
+#: src/menu-bar.ts:75
 msgid "Open at login"
 msgstr "Ouvrir à l’ouverture de session"
 
-#: src/menu-bar.ts:75
+#: src/menu-bar.ts:76
 msgid "Status: %s"
 msgstr "Statut : %s"
 
-#: src/menu-bar.ts:76
+#: src/menu-bar.ts:77
 msgid "Couldn’t check for updates"
 msgstr "Impossible de rechercher des mises à jour"
 
-#: src/menu-bar.ts:77
+#: src/menu-bar.ts:78
 msgid "BusyPeople is up to date"
 msgstr "BusyPeople est à jour"
 
@@ -362,11 +366,11 @@ msgstr "Une nouvelle version de BusyPeople est prête."
 msgid "Manage workspaces"
 msgstr "Gérer les espaces de travail"
 
-#: src/shell.tsx:392
+#: src/shell.tsx:395
 msgid "No workspace at this address."
 msgstr "Aucun espace de travail à cette adresse."
 
-#: src/shell.tsx:395
+#: src/shell.tsx:398
 msgid ""
 "This version of BusyPeople can’t connect to this workspace’s server. Update "
 "the app, or ask your administrator to update the server."
@@ -375,14 +379,14 @@ msgstr ""
 "espace de travail. Mettez l’application à jour, ou demandez à votre "
 "administrateur de mettre le serveur à jour."
 
-#: src/shell.tsx:402
+#: src/shell.tsx:405
 msgid ""
 "This workspace needs BusyPeople %s or later. Update the app, then try again."
 msgstr ""
 "Cet espace de travail demande BusyPeople %s ou plus récent. Mettez "
 "l’application à jour, puis réessayez."
 
-#: src/shell.tsx:406
+#: src/shell.tsx:409
 msgid ""
 "This workspace needs a newer version of BusyPeople. Update the app, then try "
 "again."
@@ -390,11 +394,11 @@ msgstr ""
 "Cet espace de travail demande une version plus récente de BusyPeople. Mettez "
 "l’application à jour, puis réessayez."
 
-#: src/shell.tsx:411
+#: src/shell.tsx:414
 msgid "The sign-in was refused or took too long. Try again."
 msgstr "La connexion a été refusée ou a pris trop de temps. Réessayez."
 
-#: src/shell.tsx:413
+#: src/shell.tsx:416
 msgid "Something went wrong: %s"
 msgstr "Une erreur est survenue : %s"
 

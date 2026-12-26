@@ -231,7 +231,9 @@ func newNative(d nativeDeps) *native.Native {
 			list := d.shell.Workspaces()
 			out := make([]native.Workspace, len(list))
 			for i, ws := range list {
-				out[i] = native.Workspace{ID: ws.ID, Name: ws.Name, SignedIn: ws.SignedIn}
+				out[i] = native.Workspace{
+					ID: ws.ID, Name: ws.Name, SignedIn: ws.SignedIn, UpdateRequired: ws.UpdateRequired != "",
+				}
 			}
 			return out
 		},
@@ -251,6 +253,7 @@ func newNative(d nativeDeps) *native.Native {
 		Website:       websiteURL,
 		ReportProblem: reportURL,
 		LogPath:       logs,
+		Licenses:      func() { openLicenses(*d.app, d.log) },
 		Quit: func() {
 			d.quitting.Store(true)
 			(*d.app).Quit()

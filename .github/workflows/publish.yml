@@ -126,8 +126,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
-      # The AppImage's tools run as AppImages themselves.
-      - run: sudo apt-get install --yes --no-install-recommends libfuse2t64 file
+      # The AppImage's tools run as AppImages themselves; squashfs-tools packs
+      # it again with its libraries' licenses.
+      - run: sudo apt-get install --yes --no-install-recommends libfuse2t64 file squashfs-tools
       - name: Signing key
         env:
           GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}

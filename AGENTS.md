@@ -7,7 +7,7 @@ Guidance for AI coding agents working in this repository. The rules below always
 | Task            | Command                                                                                                                   |
 |-----------------|---------------------------------------------------------------------------------------------------------------------------|
 | Dependencies    | `make deps` (the git hooks, the Go modules, then the frontend's packages with pnpm)                                        |
-| Code generation | `make generate`: the frontend's bindings of the Go services (`frontend/bindings`) and its compiled translations (`frontend/src/generated`), gitignored |
+| Code generation | `make generate`: the frontend's bindings of the Go services (`frontend/bindings`) its compiled translations and the list of licenses the Licenses page shows (`frontend/src/generated`), gitignored |
 | Translations    | `make update-locales`: extracts the frontend's texts into `frontend/locales` (needs gettext)                               |
 | Lint            | `make lint` (generated files, licenses, go fmt, golangci-lint with `configs/golangci.yaml`, tidy modules, frontend ESLint and type-check) |
 | Test            | `make test`, or `go test -race [-run TestName] ./internal/<pkg>/...`                                                      |

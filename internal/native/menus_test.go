@@ -30,6 +30,7 @@ type menusFixture struct {
 	opened   []string
 	revealed []string
 	devTools int
+	licenses int
 	events   []string
 }
 
@@ -52,6 +53,7 @@ func newMenusFixture(t *testing.T, os string) *menusFixture {
 		OpenURL:       func(address string) { f.opened = append(f.opened, address) },
 		Reveal:        func(path string) { f.revealed = append(f.revealed, path) },
 		DevTools:      func() { f.devTools++ },
+		Licenses:      func() { f.licenses++ },
 		Website:       "https://busypeople.app",
 		ReportProblem: "https://github.com/busypeopleapp/desktop/issues/new",
 		LogPath:       "/logs/BusyPeople.log",
@@ -112,12 +114,62 @@ func TestNative_AppMenus_Help(t *testing.T) {
 	f := newMenusFixture(t, "darwin")
 	help := menu(t, f.native.AppMenus(), "Help").Children
 
-	assert.Equal(t, []string{"BusyPeople website", "Report a problem…", "Show the logs"}, labels(help))
+	assert.Equal(t, []string{"BusyPeople website", "Report a problem…", "Third-party licenses", "Show the logs"},
+		labels(help))
 	item(t, help, "BusyPeople website").OnClick()
 	item(t, help, "Report a problem…").OnClick()
+	item(t, help, "Third-party licenses").OnClick()
 	item(t, help, "Show the logs").OnClick()
 	assert.Equal(t, []string{"https://busypeople.app", "https://github.com/busypeopleapp/desktop/issues/new"}, f.opened)
 	assert.Equal(t, []string{"/logs/BusyPeople.log"}, f.revealed)
+	assert.Equal(t, 1, f.licenses)
+}
+
+func TestNative_AppMenus_Licenses(t *testing.T) {
+	workspaces := []native.Workspace{
+		{ID: "ws1", Name: "Acme", SignedIn: true},
+		{ID: "ws2", Name: "Globex"},
+		{ID: "ws3", Name: "Initech", SignedIn: true, UpdateRequired: true},
+	}
+	for name, tc := range map[string]struct {
+		current string
+		page    bool
+	}{
+		"signed in":       {"ws1", true},
+		"no workspace":    {"", false},
+		"signed out":      {"ws2", false},
+		"update required": {"ws3", false},
+		"removed":         {"ws4", false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m := &menus{}
+			var opened []native.Open
+			texts := 0
+			n, err := native.New(native.Options{
+				OS:         "darwin",
+				PrefsPath:  filepath.Join(t.TempDir(), "p.json"),
+				Menus:      m,
+				Workspaces: func() []native.Workspace { return workspaces },
+				Emit:       func(_ string, data any) { opened = append(opened, data.(native.Open)) },
+				Focus:      func() {},
+				Licenses:   func() { texts++ },
+				Log:        slog.New(slog.DiscardHandler),
+			})
+			require.NoError(t, err)
+			// The menu made before the workspace is shown follows it too.
+			help := menu(t, n.AppMenus(), "Help").Children
+			n.SetCurrent(tc.current)
+			item(t, help, "Third-party licenses").OnClick()
+
+			if tc.page {
+				assert.Equal(t, []native.Open{{Workspace: tc.current, Path: "/licences"}}, opened)
+				assert.Zero(t, texts)
+			} else {
+				assert.Empty(t, opened)
+				assert.Equal(t, 1, texts)
+			}
+		})
+	}
 }
 
 func TestNative_AppMenus_WithoutOptions(t *testing.T) {

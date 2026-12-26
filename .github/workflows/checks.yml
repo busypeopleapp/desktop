@@ -6,7 +6,7 @@
 # - test: the Go tests on macOS and on Linux.
 # - build: the macOS bundle on macOS; Linux natively and Windows cross-built
 #   (Wails needs no cgo there) on Linux. The page is built first, every
-#   time (see `make build`). The builds are kept a week, unsigned, to try a
+#   time (see `make build`), for each system. The builds are kept a week, unsigned, to try a
 #   pull request.
 #
 # macOS runners are the scarcest: only lint, one test run and one build use
@@ -74,7 +74,14 @@ jobs:
       - run: pnpm run build
         working-directory: frontend
       - run: wails3 task linux:build
+      # Again for Windows: the page lists the licenses of the system built.
+      - run: pnpm run build
+        working-directory: frontend
+        env:
+          GOOS: windows
       - run: wails3 task windows:build
+        env:
+          GOOS: windows
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: BusyPeople-linux-windows

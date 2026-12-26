@@ -110,6 +110,9 @@ type Workspace struct {
 	ID       string
 	Name     string
 	SignedIn bool
+	// UpdateRequired: its server asks for a newer app, so its pages
+	// aren't shown.
+	UpdateRequired bool
 }
 
 // Labels are the menu bar's texts, in the user's language: the page gives
@@ -245,6 +248,9 @@ type Options struct {
 	Website       string
 	ReportProblem string
 	LogPath       string
+	// Licenses opens the third-party licenses' text, when no workspace
+	// shows its Licenses page; nil, the menu has none.
+	Licenses func()
 	// Updates is the app's updates; nil, the menu has none.
 	Updates Updates
 	Log     *slog.Logger

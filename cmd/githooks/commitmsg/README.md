@@ -26,6 +26,7 @@ Git `commit-msg` hook that validates and auto-fixes commit message scopes.
 | `LICENSE.md`, `CONTRIBUTING.md`                         | `documentation` |
 | `CODE_OF_CONDUCT.md`, `SECURITY.md`                     | `documentation` |
 | `cmd/githooks/**`                                       | `tooling`       |
+| `cmd/licences/**`                                       | `tooling`       |
 | `frontend/scripts/**`                                   | `tooling`       |
 | `configs/**`                                            | `tooling`       |
 | `.editorconfig`, `Makefile`                             | `tooling`       |

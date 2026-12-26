@@ -1,12 +1,17 @@
 package main
 
 import (
+	"log/slog"
+	"os"
+	"path/filepath"
 	"sync"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/events"
 
+	"github.com/busypeopleapp/desktop/frontend"
 	"github.com/busypeopleapp/desktop/internal/native"
+	"github.com/busypeopleapp/desktop/internal/notices"
 )
 
 // websiteURL is BusyPeople's website, in the Help menu.
@@ -129,4 +134,16 @@ func addRole(menu *application.Menu, it native.Item) {
 		item.SetLabel(it.Label)
 	}
 	menu.Append(one)
+}
+
+// openLicenses opens the third-party licenses' text with the system's app
+// for it.
+func openLicenses(app *application.App, log *slog.Logger) {
+	path, err := notices.Write(frontend.Dist(), os.Getenv("APPDIR"), filepath.Join(os.TempDir(), productName))
+	if err == nil {
+		err = app.Browser.OpenFile(path)
+	}
+	if err != nil {
+		log.Warn("failed to open the third-party licenses", "error", err)
+	}
 }

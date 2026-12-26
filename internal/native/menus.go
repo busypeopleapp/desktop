@@ -39,6 +39,9 @@ const (
 // DevToolsShortcut opens the developer console, as in browsers.
 const DevToolsShortcut = "CmdOrCtrl+Alt+I"
 
+// licensesPath is the Licenses page of a workspace, in its settings.
+const licensesPath = "/licences"
+
 // QuitShortcut quits the app.
 const QuitShortcut = "CmdOrCtrl+Q"
 
@@ -74,6 +77,7 @@ type MenuLabels struct {
 	Help               string `json:"help"`
 	Website            string `json:"website"`
 	ReportProblem      string `json:"reportProblem"`
+	Licenses           string `json:"licenses"`
 	ShowLogs           string `json:"showLogs"`
 }
 
@@ -161,7 +165,8 @@ func (n *Native) AppMenus() []Item {
 	return menus
 }
 
-// helpItems is the Help menu: the website, reporting a problem, the logs.
+// helpItems is the Help menu: the website, reporting a problem, the
+// third-party licenses, the logs.
 func (n *Native) helpItems(m MenuLabels) []Item {
 	var items []Item
 	if n.o.OpenURL != nil {
@@ -172,6 +177,9 @@ func (n *Native) helpItems(m MenuLabels) []Item {
 			items = append(items, Item{Label: m.ReportProblem, OnClick: func() { n.o.OpenURL(address) }})
 		}
 	}
+	if n.o.Licenses != nil {
+		items = append(items, Item{Label: m.Licenses, OnClick: n.openLicenses})
+	}
 	if path := n.o.LogPath; path != "" && n.o.Reveal != nil {
 		if len(items) > 0 {
 			items = append(items, Item{Separator: true})
@@ -179,6 +187,23 @@ func (n *Native) helpItems(m MenuLabels) []Item {
 		items = append(items, Item{Label: m.ShowLogs, OnClick: func() { n.o.Reveal(path) }})
 	}
 	return items
+}
+
+// openLicenses shows the Licenses page of the workspace shown, or the text
+// when its pages aren't there: signing in, the list of workspaces.
+func (n *Native) openLicenses() {
+	n.mu.Lock()
+	current := n.current
+	n.mu.Unlock()
+	if current != "" && n.o.Workspaces != nil {
+		for _, ws := range n.o.Workspaces() {
+			if ws.ID == current && ws.SignedIn && !ws.UpdateRequired {
+				n.open(EventOpenWorkspace, Open{Workspace: current, Path: licensesPath})
+				return
+			}
+		}
+	}
+	n.o.Licenses()
 }
 
 // workspaceItems lists the workspaces, the one shown checked, each with
@@ -245,6 +270,7 @@ func englishMenuLabels() MenuLabels {
 		Help:               "Help",
 		Website:            "BusyPeople website",
 		ReportProblem:      "Report a problem…",
+		Licenses:           "Third-party licenses",
 		ShowLogs:           "Show the logs",
 	}
 }
