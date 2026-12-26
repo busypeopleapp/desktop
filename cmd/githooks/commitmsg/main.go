@@ -224,6 +224,7 @@ var pathToScope = map[string]string{
 	"build/**":                  "packaging",
 	"cmd/busypeople/**":         "foundation",
 	"cmd/githooks/**":           "tooling",
+	"cmd/licences/**":           "tooling",
 	"configs/**":                "tooling",
 	"frontend/**":               "frontend",
 	"frontend/locales/**/*.po":  "translations",

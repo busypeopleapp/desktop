@@ -2,6 +2,7 @@ import { createMemoryRouter } from 'react-router';
 
 import type { AppRouter, IPlatform } from '@busypeople/app/platform/context';
 import { adminOrigin, workspaceOrigin } from '@busypeople/lib/domains/hosts';
+import type { ILicence } from '@busypeople/lib/licences/types';
 
 import { Calls as calls } from '@bindings/calls';
 import { Native as native } from '@bindings/native';
@@ -27,6 +28,14 @@ export interface IDesktopPlatform extends IPlatform {
      * @param path - The page, from `/`, with its query.
      */
     open: (path: string) => void;
+}
+
+/**
+ * The licenses of what the app ships, listed by the build
+ * (`scripts/licenses.ts`): loaded when the Licenses page asks only.
+ */
+async function loadLicences(): Promise<ILicence[]> {
+    return (await import('@desktop/generated/licences.json')).default;
 }
 
 /**
@@ -76,6 +85,7 @@ export function desktopPlatform(
             forgetPage(ws.id);
             options.onLeave();
         },
+        licences: loadLicences,
         // The system's notifications, once the user allowed them.
         // A click on one opens its page; a chat's has a reply field.
         notify: ({ body, path: page, reply, title }) =>

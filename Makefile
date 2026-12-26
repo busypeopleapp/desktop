@@ -17,7 +17,7 @@ deps: install-hooks
 install-hooks:
 	@git config core.hooksPath .git-templates/hooks
 
-## generate: generates the frontend's bindings of the Go services and compiles its translations
+## generate: generates the frontend's bindings of the Go services, its translations and its list of licenses
 generate:
 	@mkdir -p $(FRONTEND)/dist && touch $(FRONTEND)/dist/.keep
 	@wails3 generate bindings -clean=true -ts -i ./cmd/busypeople
@@ -38,11 +38,8 @@ check-generated:
 		exit 1; \
 	fi
 
-## license-check: fails on a dependency, Go or frontend, whose license BusyPeople may not ship
+## license-check: fails on anything shipped, on any system, whose license is not allowed or has no text
 license-check:
-	@echo ">> Checking the Go modules' licenses"
-	@go tool go-licenses check ./cmd/busypeople --disallowed_types=forbidden,restricted,unknown \
-		--logtostderr=false --stderrthreshold=ERROR
 	@cd $(FRONTEND) && pnpm --silent license-check
 
 ## go-lint: formats and lints the Go code, checks the modules are tidy

@@ -5,7 +5,7 @@ Git `pre-commit` hook that runs required linters based on which files are staged
 ## Checks
 
 1. **Branch** — refuses commits on `main` and `next`: every change goes through a pull request.
-2. **Generated files** — rejects any added, copied, modified or renamed file under `frontend/bindings/` (the Wails bindings of the Go services) or `frontend/src/generated/` (the compiled translations). They are gitignored and rebuilt by `make generate`; this catches a `git add -f`. Removing one from the index is allowed. `make lint` runs the same check (`check-generated`) on tracked files, for commits made with `--no-verify`.
+2. **Generated files** — rejects any added, copied, modified or renamed file under `frontend/bindings/` (the Wails bindings of the Go services) or `frontend/src/generated/` (the compiled translations, the list of licenses). They are gitignored and rebuilt by `make generate`; this catches a `git add -f`. Removing one from the index is allowed. `make lint` runs the same check (`check-generated`) on tracked files, for commits made with `--no-verify`.
 3. **Selective linting** — determines which linters to run based on changed file paths and runs them via `make`.
 
 ## Linter mapping
@@ -16,6 +16,8 @@ Git `pre-commit` hook that runs required linters based on which files are staged
 | `frontend/**`                                      | `frontend-lint` |
 | `go.mod`, `go.sum`                                 | `license-check` |
 | `frontend/package.json`, `frontend/pnpm-lock.yaml` | `license-check` |
+| `cmd/licences/**`, `internal/licences/**`          | `license-check` |
+| `frontend/scripts/**`                              | `license-check` |
 
 Linters are run in parallel using `make -j`.
 

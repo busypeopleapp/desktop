@@ -15,17 +15,20 @@ import (
 
 var pathToLinters = map[string][]string{
 	"cmd/**":                  {"go-lint"},
+	"cmd/licences/**":         {"license-check"},
 	"frontend/**":             {"frontend-lint"},
 	"frontend/package.json":   {"license-check"},
 	"frontend/pnpm-lock.yaml": {"license-check"},
+	"frontend/scripts/**":     {"license-check"},
 	"go.mod":                  {"go-lint", "license-check"},
 	"go.sum":                  {"license-check"},
 	"internal/**":             {"go-lint"},
+	"internal/licences/**":    {"license-check"},
 }
 
 // generatedDirs are the directories `make generate` writes: the Wails
-// bindings of the Go services and the compiled translations. They are
-// gitignored, so they must never be committed.
+// bindings of the Go services, the compiled translations and the list of
+// licenses. They are gitignored, so they must never be committed.
 var generatedDirs = []string{"frontend/bindings/", "frontend/src/generated/"}
 
 func main() {

@@ -92,6 +92,7 @@ Section
     SetOutPath $INSTDIR
     
     !insertmacro wails.files
+    File "..\..\..\frontend\dist\THIRD_PARTY_LICENSES.txt"
 
     CreateShortcut "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"
     CreateShortCut "$DESKTOP\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"

@@ -202,6 +202,7 @@ linux() {
 			-outputdir "$ROOT/bin" -builddir "$ROOT/build/linux/appimage/build" >/dev/null &&
 		rm -rf $APP $APP.png build)
 	mv "$(ls bin/*.AppImage | head -1)" "$DIST/$APP-linux-$arch.AppImage"
+	appimage_licenses "$DIST/$APP-linux-$arch.AppImage"
 
 	# .deb and .rpm, from a copy of nfpm's settings with the version, and the
 	# signing key for the .rpm.
@@ -227,6 +228,26 @@ linux() {
 	mv bin/*.deb "$DIST/$APP-$VERSION-linux-$arch.deb"
 	mv bin/*.rpm "$DIST/$APP-$VERSION-linux-$rpmarch.rpm"
 }
+
+# appimage_licenses adds the licenses to an AppImage: ours, and those of the
+# system's libraries, known only once linuxdeploy copied them. Wails packs
+# the AppImage itself: it is unpacked, then packed again after the same
+# runtime.
+appimage_licenses() (
+	image=$1
+	dir=$(mktemp -d)
+	trap 'rm -rf "$dir"' EXIT
+	(cd "$dir" && "$image" --appimage-extract >/dev/null)
+	build/linux/appimage/system-licenses.sh "$dir/squashfs-root"
+	cp frontend/dist/THIRD_PARTY_LICENSES.txt "$dir/squashfs-root/usr/share/doc/BusyPeople/"
+	# Unpacked, the folders are for their owner only: for everyone again.
+	chmod -R u=rwX,go=rX "$dir/squashfs-root"
+	head -c "$("$image" --appimage-offset)" "$image" >"$dir/image"
+	mksquashfs "$dir/squashfs-root" "$dir/files" -root-owned -noappend -comp zstd -quiet -no-progress
+	cat "$dir/files" >>"$dir/image"
+	chmod 755 "$dir/image"
+	mv "$dir/image" "$image"
+)
 
 # signing_key writes GPG_KEY_FILE's signing key at $1, without its
 # passphrase: nfpm can't unlock a subkey whose primary key is not in the

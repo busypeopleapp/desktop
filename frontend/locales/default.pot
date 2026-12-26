@@ -170,158 +170,162 @@ msgid "Hide others"
 msgstr ""
 
 #: src/menu-bar.ts:37
-msgid "Minimize"
+msgid "Third-party licenses"
 msgstr ""
 
 #: src/menu-bar.ts:38
-msgid "Paste"
+msgid "Minimize"
 msgstr ""
 
 #: src/menu-bar.ts:39
-msgid "Paste and match style"
+msgid "Paste"
 msgstr ""
 
 #: src/menu-bar.ts:40
-msgid "Redo"
+msgid "Paste and match style"
 msgstr ""
 
 #: src/menu-bar.ts:41
-msgid "Reload"
+msgid "Redo"
 msgstr ""
 
 #: src/menu-bar.ts:42
-msgid "Report a problem…"
+msgid "Reload"
 msgstr ""
 
 #: src/menu-bar.ts:43
-msgid "Select all"
+msgid "Report a problem…"
 msgstr ""
 
 #: src/menu-bar.ts:44
-msgid "Services"
+msgid "Select all"
 msgstr ""
 
 #: src/menu-bar.ts:45
-msgid "Show all"
+msgid "Services"
 msgstr ""
 
 #: src/menu-bar.ts:46
-msgid "Show the logs"
+msgid "Show all"
 msgstr ""
 
 #: src/menu-bar.ts:47
-msgid "Undo"
+msgid "Show the logs"
 msgstr ""
 
 #: src/menu-bar.ts:48
-msgid "View"
+msgid "Undo"
 msgstr ""
 
 #: src/menu-bar.ts:49
-msgid "BusyPeople website"
+msgid "View"
 msgstr ""
 
 #: src/menu-bar.ts:50
-msgid "Window"
+msgid "BusyPeople website"
 msgstr ""
 
 #: src/menu-bar.ts:51
-msgid "Zoom"
+msgid "Window"
 msgstr ""
 
 #: src/menu-bar.ts:52
-msgid "Zoom in"
+msgid "Zoom"
 msgstr ""
 
 #: src/menu-bar.ts:53
+msgid "Zoom in"
+msgstr ""
+
+#: src/menu-bar.ts:54
 msgid "Zoom out"
 msgstr ""
 
-#: src/menu-bar.ts:56
+#: src/menu-bar.ts:57
 msgctxt "call-notification"
 msgid "Answer"
 msgstr ""
 
-#: src/menu-bar.ts:57
+#: src/menu-bar.ts:58
 msgid "Decline"
 msgstr ""
 
-#: src/menu-bar.ts:58
+#: src/menu-bar.ts:59
 msgid "Reply"
 msgstr ""
 
-#: src/menu-bar.ts:59
+#: src/menu-bar.ts:60
 msgid "Message"
 msgstr ""
 
-#: src/menu-bar.ts:61
+#: src/menu-bar.ts:62
 msgid "Online"
 msgstr ""
 
-#: src/menu-bar.ts:62
+#: src/menu-bar.ts:63
 msgid "Open BusyPeople"
 msgstr ""
 
-#: src/menu-bar.ts:63
+#: src/menu-bar.ts:64
 msgid "Pause notifications"
 msgstr ""
 
-#: src/menu-bar.ts:64
+#: src/menu-bar.ts:65
 msgid "Notifications paused until tomorrow"
 msgstr ""
 
-#: src/menu-bar.ts:65
+#: src/menu-bar.ts:66
 msgid "Notifications paused until %s"
 msgstr ""
 
-#: src/menu-bar.ts:66
+#: src/menu-bar.ts:67
 msgid "For an hour"
 msgstr ""
 
-#: src/menu-bar.ts:67
+#: src/menu-bar.ts:68
 msgid "Until tomorrow"
 msgstr ""
 
-#: src/menu-bar.ts:68
+#: src/menu-bar.ts:69
 msgid "Quit BusyPeople"
 msgstr ""
 
-#: src/menu-bar.ts:69
+#: src/menu-bar.ts:70
 #: src/rail.tsx:190
 #: src/rail.tsx:196
 #: src/update-required.tsx:58
 msgid "Restart to update to %s"
 msgstr ""
 
-#: src/menu-bar.ts:70
+#: src/menu-bar.ts:71
 msgid "Resume notifications"
 msgstr ""
 
-#: src/menu-bar.ts:71
+#: src/menu-bar.ts:72
 msgid "Search BusyPeople…"
 msgstr ""
 
-#: src/menu-bar.ts:72
+#: src/menu-bar.ts:73
 msgid "Show in Dock"
 msgstr ""
 
-#: src/menu-bar.ts:73
+#: src/menu-bar.ts:74
 msgid "%s (signed out)"
 msgstr ""
 
-#: src/menu-bar.ts:74
+#: src/menu-bar.ts:75
 msgid "Open at login"
 msgstr ""
 
-#: src/menu-bar.ts:75
+#: src/menu-bar.ts:76
 msgid "Status: %s"
 msgstr ""
 
-#: src/menu-bar.ts:76
+#: src/menu-bar.ts:77
 msgid "Couldn’t check for updates"
 msgstr ""
 
-#: src/menu-bar.ts:77
+#: src/menu-bar.ts:78
 msgid "BusyPeople is up to date"
 msgstr ""
 
@@ -356,27 +360,27 @@ msgstr ""
 msgid "Manage workspaces"
 msgstr ""
 
-#: src/shell.tsx:392
+#: src/shell.tsx:395
 msgid "No workspace at this address."
 msgstr ""
 
-#: src/shell.tsx:395
+#: src/shell.tsx:398
 msgid "This version of BusyPeople can’t connect to this workspace’s server. Update the app, or ask your administrator to update the server."
 msgstr ""
 
-#: src/shell.tsx:402
+#: src/shell.tsx:405
 msgid "This workspace needs BusyPeople %s or later. Update the app, then try again."
 msgstr ""
 
-#: src/shell.tsx:406
+#: src/shell.tsx:409
 msgid "This workspace needs a newer version of BusyPeople. Update the app, then try again."
 msgstr ""
 
-#: src/shell.tsx:411
+#: src/shell.tsx:414
 msgid "The sign-in was refused or took too long. Try again."
 msgstr ""
 
-#: src/shell.tsx:413
+#: src/shell.tsx:416
 msgid "Something went wrong: %s"
 msgstr ""
 

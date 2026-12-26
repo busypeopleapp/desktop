@@ -114,5 +114,5 @@ It must stay a merge commit: squashed, it would stop `main` from moving to `next
 ## Dependencies and third-party code
 
 - Our own packages and modules (`@busypeople/*`, `busypeople.tech/*`) are used at an exact published version: a release, or a commit of their `next` branch, which a release of the app refuses. See the [`next-branch` skill](skills/next-branch/SKILL.md).
-- New dependencies must pass `make license-check`: permissive (MIT, BSD, Apache-2.0...) and reciprocal (MPL-2.0) licenses are fine; GPL, AGPL and unlicensed packages are not. The frontend's rules are web's (`@busypeople/githooks`).
+- New dependencies must pass `make license-check`: permissive (MIT, BSD, Apache-2.0...) and reciprocal (MPL-2.0) licenses are fine; GPL, AGPL and unlicensed packages are not. The rules are web's (`@busypeople/githooks`), for npm packages and Go modules, on every system. Each must also come with its license's text, which the app's Licenses page shows: when a package ships none, add it to `ADDED_TEXTS` in `frontend/scripts/licenses.ts`. The same goes for anything new that the installers contain.
 - The frontend's tooling is web's: [`@busypeople/tsconfig`](https://www.npmjs.com/package/@busypeople/tsconfig), [`@busypeople/eslint-config`](https://www.npmjs.com/package/@busypeople/eslint-config) and its Prettier settings. Change them in web.

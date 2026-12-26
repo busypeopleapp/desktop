@@ -23,6 +23,8 @@ contents:
     dst: "/usr/share/icons/hicolor/128x128/apps/BusyPeople.png"
   - src: "./build/linux/BusyPeople.desktop"
     dst: "/usr/share/applications/BusyPeople.desktop"
+  - src: "./frontend/dist/THIRD_PARTY_LICENSES.txt"
+    dst: "/usr/share/doc/busypeople/THIRD_PARTY_LICENSES.txt"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

@@ -34,6 +34,7 @@ export function useMenuBarLabels() {
                 help: __('Help'),
                 hide: __('Hide BusyPeople'),
                 hideOthers: __('Hide others'),
+                licenses: __('Third-party licenses'),
                 minimize: __('Minimize'),
                 paste: __('Paste'),
                 pasteAndMatchStyle: __('Paste and match style'),

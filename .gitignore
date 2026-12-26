@@ -6,7 +6,7 @@ bin
 .task
 
 # Generated: `make generate` (Wails bindings of the Go services, compiled
-# translations)
+# translations, the list of licenses)
 frontend/bindings
 frontend/src/generated
 

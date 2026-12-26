@@ -1,7 +1,8 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig, type Rolldown } from 'vite';
+import { defineConfig, type Plugin, type Rolldown } from 'vite';
 
 type RolldownPlugin = Rolldown.Plugin;
 
@@ -16,7 +17,7 @@ export default defineConfig({
             plugins: [urlAssets()],
         },
     },
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), licensesFile()],
     resolve: {
         alias: [
             // The Go services' bindings (wails3 generate bindings).
@@ -39,6 +40,31 @@ export default defineConfig({
         host: '127.0.0.1',
     },
 });
+
+/**
+ * Puts the third-party licenses' text (`scripts/licenses.ts`) in the built
+ * page: the app's Help menu opens it, the installers copy it.
+ */
+function licensesFile(): Plugin {
+    const fileName = 'THIRD_PARTY_LICENSES.txt';
+    return {
+        apply: 'build',
+        generateBundle() {
+            this.emitFile({
+                fileName,
+                source: readFileSync(
+                    path.resolve(
+                        import.meta.dirname,
+                        'src/generated',
+                        fileName,
+                    ),
+                ),
+                type: 'asset',
+            });
+        },
+        name: 'desktop:licenses',
+    };
+}
 
 /**
  * Lets the pre-bundling load the assets web's packages import with `?url`
