@@ -8,6 +8,8 @@
 #   (Wails needs no cgo there) on Linux. The page is built first, every
 #   time (see `make build`), for each system. The builds are kept a week, unsigned, to try a
 #   pull request.
+# - packages-linux: the release's Linux packages, unsigned: what goes in the
+#   AppImage depends on the runner's system.
 #
 # macOS runners are the scarcest: only lint, one test run and one build use
 # them.
@@ -90,6 +92,15 @@ jobs:
             bin/BusyPeople.exe
           retention-days: 7
 
+  packages-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      # The same tools as in publish.yml.
+      - run: sudo apt-get install --yes --no-install-recommends libfuse2t64 file squashfs-tools
+      - run: build/release.sh linux 0.0.1
+
   # On our other repositories: published versions only (exact releases into
   # main, also versions of a commit of next into next).
   dependencies:
@@ -105,7 +116,7 @@ jobs:
   # The only check the rulesets of main and next require: succeeds when every
   # job above succeeded.
   checks:
-    needs: [dependencies, lint, test, build-macos, build-linux-windows]
+    needs: [dependencies, lint, test, build-macos, build-linux-windows, packages-linux]
     if: always()
     runs-on: ubuntu-24.04
     steps:

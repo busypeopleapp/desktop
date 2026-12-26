@@ -17,6 +17,8 @@ die() {
 	exit 1
 }
 
+command -v readelf >/dev/null || die "needs readelf (binutils)"
+
 # shellcheck disable=SC1091
 case $(. /etc/os-release && echo "$ID") in
 ubuntu) sources='https://launchpad.net/ubuntu/+source/%s/%s' ;;
@@ -24,14 +26,28 @@ debian) sources='https://sources.debian.org/src/%s/%s/' ;;
 *) die "needs Debian or Ubuntu" ;;
 esac
 
-# The packages of every library and program but the app, by file name: the
-# same name in two packages counts for both.
+# The build ID of an ELF file, which stays the same in the AppImage's copy.
+build_id() {
+	readelf --notes "$1" 2>/dev/null | awk '/Build ID:/ { print $3 }' || true
+}
+
+# The packages of every library and program but the app: those that have a
+# file of the same name and build ID. The name alone isn't enough: a browser
+# installed on the same system brings its own copies of some libraries.
 packages=$(
 	find "$appdir" -type f ! -path "$app" | while read -r file; do
 		[[ $(head -c 4 "$file" | tr -d '\0') == $'\x7fELF' ]] || continue
 		name=$(basename "$file")
-		found=$(dpkg-query -S "*/$name" 2>/dev/null | grep -F "/$name" | grep -v '^diversion' | cut -d: -f1 | tr -d ' ' | tr ',' '\n') ||
-			die "no package has $name"
+		id=$(build_id "$file")
+		[[ -n $id ]] || die "no build ID in $name"
+		found=$(
+			dpkg-query -S "*/$name" 2>/dev/null | grep -v '^diversion' | while IFS= read -r line; do
+				path=/${line#*: /}
+				[[ $(basename "$path") == "$name" && $(build_id "$path") == "$id" ]] || continue
+				echo "${line%%: /*}" | tr ',' '\n' | cut -d: -f1 | tr -d ' '
+			done || true
+		)
+		[[ -n $found ]] || die "no package has $name"
 		echo "$found"
 	done | sort -u
 )
