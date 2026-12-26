@@ -2,7 +2,17 @@
 
 BusyPeople's desktop app for macOS, Windows and Linux, built with [Wails](https://v3.wails.io). It shows the pages of [`@busypeople/app`](https://github.com/busypeopleapp/web) and connects to any BusyPeople instance, hosted by BusyPeople or by you.
 
-In beta: the installers for macOS, Windows and Linux are on the [releases page](https://github.com/busypeopleapp/desktop/releases). To get the next betas, turn on "Receive beta updates" in the menu of the app's icon, in the menu bar or the system tray.
+In beta. These links always give the latest version:
+
+| Your computer | File |
+| --- | --- |
+| Mac (macOS 13 or later) | [Download for macOS](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople.dmg) |
+| Windows 10 or later (Intel, AMD) | [Download for Windows](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-setup.exe) |
+| Linux, any distribution, updates itself | AppImage: [Intel, AMD](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-amd64.AppImage) · [ARM](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-arm64.AppImage) |
+| Ubuntu, Debian | .deb: [Intel, AMD](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-amd64.deb) · [ARM](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-arm64.deb) |
+| Fedora | .rpm: [Intel, AMD](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-x86_64.rpm) · [ARM](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-aarch64.rpm) |
+
+[How to install the app](https://docs.busypeople.app/en/apps/desktop/). Every version is on the [releases page](https://github.com/busypeopleapp/desktop/releases). To get the next betas, turn on "Receive beta updates" in the menu of the app's icon, in the menu bar or the system tray.
 
 On macOS, you can also install it with [Homebrew](https://brew.sh):
 
