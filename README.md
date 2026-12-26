@@ -4,9 +4,15 @@ BusyPeople's desktop app for macOS, Windows and Linux, built with [Wails](https:
 
 In beta: the installers for macOS, Windows and Linux are on the [releases page](https://github.com/busypeopleapp/desktop/releases). To get the next betas, turn on "Receive beta updates" in the menu of the app's icon, in the menu bar or the system tray.
 
+On macOS, you can also install it with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask busypeopleapp/tap/desktop
+```
+
 ### Opening the beta on macOS
 
-The macOS app isn't notarized by Apple yet, so macOS blocks it the first time you open it. Once it's in your Applications folder, remove the mark macOS puts on downloaded files, then open it as usual:
+The macOS app isn't notarized by Apple yet, so macOS blocks it the first time you open it. Once it's in your Applications folder, remove the mark macOS puts on downloaded files, then open it as usual (with Homebrew, do it after the install and after each `brew upgrade` of the app):
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/BusyPeople.app

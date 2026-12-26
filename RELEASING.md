@@ -86,6 +86,16 @@ Keep that private key in an environment named `release-bot`, limited to the bran
 
 A release that went wrong is fixed with a new version, never by changing a published one: installed apps may already have it.
 
+### Homebrew
+
+There is nothing to do for Homebrew at a release. BusyPeople's [tap](https://github.com/busypeopleapp/homebrew-tap) looks at this repository's releases every hour and moves its cask, `desktop`, to the new version by itself: betas until the first stable version, then stable versions only.
+
+It relies on the following. Before changing any of it here, change the tap too, or its updates or people's installs break:
+
+- the tags, `v<version>`, and the name of the macOS installer in their release, `BusyPeople-<version>.dmg`;
+- the attestation of that file, made by `.github/workflows/publish.yml` from the tag: the tap refuses a file without it, or made by another workflow;
+- the app in it, `BusyPeople.app`, its version (`CFBundleShortVersionString`, the release's) and its bundle identifier, `app.busypeople.desktop`.
+
 ## Check a release's files
 
 On a public repository, each file has an attestation that the repository's workflow built it. The [GitHub CLI](https://cli.github.com) checks it:
