@@ -12,6 +12,9 @@
 #   those of the rolling `updates` release: beta.json for a beta, stable.json
 #   and beta.json for a stable release (those on beta get it too). The apps
 #   built here read them there (UPDATES_URL).
+# - That release also holds a copy of the installers under names without a
+#   version (BusyPeople-setup.exe), so that a link to one always gives the
+#   latest: betas until the first stable version, then stable versions only.
 #
 # The secrets are in the `release` environment, which takes tags only. Each
 # signing runs once its secrets exist, and is skipped until then:
@@ -42,6 +45,7 @@ env:
   VERSION: ${{ github.ref_name }}
   # Where the apps built here read their updates: this repository's own.
   UPDATES_URL: https://github.com/${{ github.repository }}/releases/download/updates/{{channel}}.json
+  RELEASES_URL: https://github.com/${{ github.repository }}/releases/download
   # Where the Help menu reports a problem: this repository's issues.
   REPORT_URL: https://github.com/${{ github.repository }}/issues/new
 
@@ -253,13 +257,40 @@ jobs:
           case "$VERSION" in *-*) prerelease=--prerelease ;; esac
           files=$(find dist -maxdepth 1 -type f ! -name '*.json')
           gh release create "$VERSION" $files --verify-tag --title "BusyPeople ${VERSION#v}" \
+            --notes "$(.github/scripts/download-links.sh "$RELEASES_URL/$VERSION" "${VERSION#v}")" \
             --generate-notes $prerelease
       - name: The updates' manifests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view updates >/dev/null 2>&1; then
-            gh release create updates --title "Updates" --latest=false \
-              --notes "The manifests the app reads to update itself. Replaced at each release: don't edit."
+            gh release create updates --title "Latest version" --latest=false --notes "Being published."
           fi
           gh release upload updates dist/*.json --clobber
+      # The permanent links of the documentation and the website: never rename
+      # these files. stable.json is there from the first stable version on: a
+      # beta then leaves the installers alone.
+      - name: The latest installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=$(gh release view updates --json assets --jq '.assets[].name')
+          case "$VERSION" in
+          *-*)
+            if grep -qx stable.json <<<"$assets"; then
+              echo "$VERSION is a beta: the latest installers stay those of the stable version."
+              exit 0
+            fi ;;
+          esac
+          mkdir latest
+          for file in dist/*.dmg dist/*-setup.exe dist/*.AppImage dist/*.deb dist/*.rpm; do
+            name=${file##*/}
+            cp "$file" "latest/${name/-${VERSION#v}/}"
+          done
+          gh release upload updates latest/* --clobber
+          {
+            .github/scripts/download-links.sh "$RELEASES_URL/updates"
+            echo
+            echo "These links always give the latest version, today ${VERSION#v}. The \`.json\` files are what the app reads to update itself. Replaced at each release: don't edit."
+          } > "$RUNNER_TEMP/notes.md"
+          gh release edit updates --title "Latest version" --notes-file "$RUNNER_TEMP/notes.md"

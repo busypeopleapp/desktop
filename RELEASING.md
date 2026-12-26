@@ -15,7 +15,8 @@ A release is a version tag: `v1.2.3`, or `v1.3.0-beta.1` for a beta. Pushing it 
    | Windows (x64) | `BusyPeople-1.2.3-setup.exe`, installed for the user only | `BusyPeople-windows-amd64.exe` |
    | Linux (x64 and arm64) | `BusyPeople-1.2.3-linux-amd64.deb`, `BusyPeople-1.2.3-linux-x86_64.rpm` and their arm64 counterparts | `BusyPeople-linux-amd64.AppImage`, `BusyPeople-linux-arm64.AppImage` |
 
-3. writes the update manifests, `stable.json` and `beta.json`, signed with your updates key, and puts them on a release named `updates` that is replaced each time. A beta only changes `beta.json`. A stable release changes both, so people on the beta channel get it too.
+3. writes the update manifests, `stable.json` and `beta.json`, signed with your updates key, and puts them on a release named `updates` that is replaced each time: a beta only changes `beta.json`, a stable release changes both, so people on the beta channel get it too;
+4. copies the installers to that same `updates` release, under names without a version: `BusyPeople.dmg`, `BusyPeople-setup.exe`, `BusyPeople-linux-amd64.deb`, `BusyPeople-linux-x86_64.rpm`, their arm64 counterparts, and the AppImages. A link to one, such as `https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-setup.exe`, always gives the latest version: betas until the first stable version, then stable versions only. The documentation and the website link to them: never rename them.
 
 Installed apps read the manifest of their channel at start and every six hours. They download the new version in the background, check its signature against the public key built into them, then offer to restart. People choose the beta channel in the menu bar's menu.
 
