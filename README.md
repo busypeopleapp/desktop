@@ -38,6 +38,8 @@ This skips macOS's check of the app, so only do it with a file from the [release
 - **The server's API:** the app calls it through the server's Go client, [`busypeople.tech/server/pkg/api`](https://github.com/busypeopleapp/server/tree/main/pkg/api) (`internal/apiclient`), which refuses a server whose API this version doesn't speak.
 - **Translations:** the shell's texts are gettext catalogs in `frontend/locales`, on web's tooling; a workspace's pages come translated from web's packages.
 
+[Our technical blog](https://blog.busypeople.app/en/) tells how BusyPeople is built, with its code.
+
 ## Repository layout
 
 | Path                   | What                                                                 |
