@@ -1,5 +1,10 @@
 allowBuilds:
   esbuild: true
+# Fixed versions of packages with a known vulnerability, where the package that
+# needs them still asks for an older one. To remove once it no longer does.
+overrides:
+  mermaid>katex: ^0.19.4
+  minimatch@10: ^11.0.10
 peerDependencyRules:
   allowedVersions:
     eslint-plugin-react>eslint: '10'
