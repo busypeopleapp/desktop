@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 /** Where a new workspace is created, in the browser. */
-const CREATE_URL = 'https://busypeople.shop/';
+const CREATE_URL = 'https://busypeople.cloud/';
 
 /**
  * The window while no workspace is open: BusyPeople's panel on the left,
