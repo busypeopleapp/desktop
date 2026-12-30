@@ -180,20 +180,20 @@ importers:
   .:
     dependencies:
       '@busypeople/app':
-        specifier: 1.19.0
-        version: 1.19.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        specifier: 1.21.0
+        version: 1.21.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       '@busypeople/lib':
-        specifier: 1.19.0
-        version: 1.19.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
+        specifier: 1.21.0
+        version: 1.21.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
       '@busypeople/locales':
-        specifier: 1.19.0
-        version: 1.19.0
+        specifier: 1.21.0
+        version: 1.21.0
       '@busypeople/server':
-        specifier: 1.19.0
-        version: 1.19.0(debug@4.4.3)
+        specifier: 1.21.0
+        version: 1.21.0(debug@4.4.3)
       '@busypeople/ui':
-        specifier: 1.19.0
-        version: 1.19.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.21.0
+        version: 1.21.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -226,14 +226,14 @@ importers:
         version: 5.5.1
     devDependencies:
       '@busypeople/eslint-config':
-        specifier: 1.19.0
-        version: 1.19.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(turbo@2.11.17)(typescript@7.1.2)
+        specifier: 1.21.0
+        version: 1.21.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(turbo@2.11.17)(typescript@7.1.2)
       '@busypeople/githooks':
-        specifier: 1.19.0
-        version: 1.19.0
+        specifier: 1.21.0
+        version: 1.21.0
       '@busypeople/tsconfig':
-        specifier: 1.19.0
-        version: 1.19.0
+        specifier: 1.21.0
+        version: 1.21.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
@@ -353,36 +353,36 @@ packages:
   '@braintree/sanitize-url@7.1.2':
     resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}
 
-  '@busypeople/app@1.19.0':
-    resolution: {integrity: sha512-lyZR84It38VUFhyUz4rp1Gjzed144mNXPQ/q4BBbQLDzr5izL7o1ttWecyKQV6/vt9DKTNR7UJL5ipeT0LAGIg==}
+  '@busypeople/app@1.21.0':
+    resolution: {integrity: sha512-ory0dRpJRvmxI37fCDp7QS/ltdu/lDmpyT9CnCHxL8r7Eepfa5Hw4zY+fB39MdOMEIUoCeTUNcaWLbs94SrvKw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
       react-router: ^8.0.0
 
-  '@busypeople/eslint-config@1.19.0':
-    resolution: {integrity: sha512-ulsD/cgSZcSscCFKwSLlwpRy1J0L6hRdSy5hZQ02b/YZyvQvIXBURRwykUEIb6ipmJOyiAHrnQf5JEP+y3rXwA==}
+  '@busypeople/eslint-config@1.21.0':
+    resolution: {integrity: sha512-wO5H3atkrdO6CufXJXgUW5ACebqP2zPezG5El1U8K5L4/QpjE33j1oIlfyYzlKgaKMfuYhBDi7QeWyBBitnfGA==}
     peerDependencies:
       eslint: ^10.15.0
       prettier: ^3.10.1
 
-  '@busypeople/githooks@1.19.0':
-    resolution: {integrity: sha512-7I3Uul9Zrz2+KENTuNtlFMWKP9b55DlFNOzTbShik6Onf3n60NKJWKD8WvL/XJMXt6Ei6DFHcUhTRiN9GoCVBQ==}
+  '@busypeople/githooks@1.21.0':
+    resolution: {integrity: sha512-nqtVGFs6SeewOLSq21EPeg0/tNYblnCzokyBhprvdp0t/NOKNSA17EvwJc1gqNYz0+Ebeke2JgQ3seVbeZ5New==}
 
-  '@busypeople/lib@1.19.0':
-    resolution: {integrity: sha512-la2UBH2gPnKLRza5ZQuqc6Ja0mosT8AH7zZuRufgArwR5COvZr2RDj91DZT+YS5LJ+pMMoSEwDY7+f34QsyfqQ==}
+  '@busypeople/lib@1.21.0':
+    resolution: {integrity: sha512-8rMTytmm5zryQfJQoqlk0JaMEnYVu2rViKWUkB3KCHN5Lt0ygjTWlfNvbGjDEVNKOZ4uFk0bxPRJ8pk/ehJCXw==}
 
-  '@busypeople/locales@1.19.0':
-    resolution: {integrity: sha512-udJq6MxKIfpS4Ov85OrhImvMiedSIP1W45xaKhspXBYXDoXnOdrnHvZ3h3vAGeo9YBBWiAGGNzHpYTdTV1dIPw==}
+  '@busypeople/locales@1.21.0':
+    resolution: {integrity: sha512-dPmTxR1kbnulZWeXqkbghKmgFZirDm2lGm+sEDeuqf38fPL3LFARFC8mNTxSX2e2o1BVYvhvHY9lfX9IbzsE3A==}
 
-  '@busypeople/server@1.19.0':
-    resolution: {integrity: sha512-9U/vZw0eex2QMrBfpWGd8jhx+VSwVEuBIgDNaLHf3zdxUbwLn7AjbjJFkRB5z2NMQKkv4e6SAYOOr9lKX2ItHQ==}
+  '@busypeople/server@1.21.0':
+    resolution: {integrity: sha512-hhcsT+V1EiCe/sjMwLSHOuEONt24hNt6rSUYILEsDity9B23mXU37L2dBzvSXWGwztf5bG5czwpaZLlV98bUwQ==}
 
-  '@busypeople/tsconfig@1.19.0':
-    resolution: {integrity: sha512-Js8cwuDyEmQmorNHCkJFUcQq5b0tcu0lRtb3wDXtxaYX37SmQ+ln33x8r/xUJ+RC4sL86iRKtzdgQj01FdArmg==}
+  '@busypeople/tsconfig@1.21.0':
+    resolution: {integrity: sha512-tEKu7s6UPzh3NeSwawyQ4NjGDRVjbfEbFGCKSnlMejSArg/TljOK3G1BDep23HuHK1mKUD4w4tPSyWYiISeTVQ==}
 
-  '@busypeople/ui@1.19.0':
-    resolution: {integrity: sha512-nytR0A6/92B2UZu6uwrZl9reSHuq3R7BmhCx9zsnLhJR36KhN4UH4G+mes3x6LyJ2O1pEiJUsCsE+xQtfFZ0Vw==}
+  '@busypeople/ui@1.21.0':
+    resolution: {integrity: sha512-AtT34sfeGis59uDj3rLBcfDbGBH712tnhUlVPTNEK4rOx/t68if2m154MOgWPwT3/xOgv+pRR3Q0yRV8Du4Czw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -4706,11 +4706,11 @@ snapshots:
 
   '@braintree/sanitize-url@7.1.2': {}
 
-  '@busypeople/app@1.19.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@busypeople/app@1.21.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@busypeople/lib': 1.19.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
-      '@busypeople/server': 1.19.0(debug@4.4.3)
-      '@busypeople/ui': 1.19.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@busypeople/lib': 1.21.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
+      '@busypeople/server': 1.21.0(debug@4.4.3)
+      '@busypeople/ui': 1.21.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dagrejs/dagre': 3.1.5
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -4769,7 +4769,7 @@ snapshots:
       - vest
       - yup
 
-  '@busypeople/eslint-config@1.19.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(turbo@2.11.17)(typescript@7.1.2)':
+  '@busypeople/eslint-config@1.21.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(turbo@2.11.17)(typescript@7.1.2)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))
       eslint: 10.17.0(jiti@2.7.0)
@@ -4796,14 +4796,14 @@ snapshots:
       - turbo
       - typescript
 
-  '@busypeople/githooks@1.19.0':
+  '@busypeople/githooks@1.21.0':
     dependencies:
       picomatch: 4.0.7
 
-  '@busypeople/lib@1.19.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)':
+  '@busypeople/lib@1.21.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)':
     dependencies:
-      '@busypeople/locales': 1.19.0
-      '@busypeople/server': 1.19.0(debug@4.4.3)
+      '@busypeople/locales': 1.21.0
+      '@busypeople/server': 1.21.0(debug@4.4.3)
       '@noble/ciphers': 2.1.1
       '@noble/curves': 2.0.1
       '@noble/hashes': 2.5.1
@@ -4834,11 +4834,11 @@ snapshots:
       - react
       - supports-color
 
-  '@busypeople/locales@1.19.0':
+  '@busypeople/locales@1.21.0':
     dependencies:
       date-fns: 4.4.0
 
-  '@busypeople/server@1.19.0(debug@4.4.3)':
+  '@busypeople/server@1.21.0(debug@4.4.3)':
     dependencies:
       axios: 1.22.0(debug@4.4.3)
       zod: 4.6.7
@@ -4846,13 +4846,13 @@ snapshots:
       - debug
       - supports-color
 
-  '@busypeople/tsconfig@1.19.0': {}
+  '@busypeople/tsconfig@1.21.0': {}
 
-  '@busypeople/ui@1.19.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@busypeople/ui@1.21.0(@floating-ui/dom@1.8.1)(@tiptap/extension-text-style@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2)))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.18.0)(debug@4.4.3)(emojibase@18.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@busypeople/lib': 1.19.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
-      '@busypeople/locales': 1.19.0
-      '@busypeople/server': 1.19.0(debug@4.4.3)
+      '@busypeople/lib': 1.21.0(@types/react@19.3.4)(debug@4.4.3)(react@19.3.1)
+      '@busypeople/locales': 1.21.0
+      '@busypeople/server': 1.21.0(debug@4.4.3)
       '@fontsource-variable/inter': 5.3.2
       '@fontsource-variable/rubik': 5.3.1
       '@hookform/resolvers': 7.0.22(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
