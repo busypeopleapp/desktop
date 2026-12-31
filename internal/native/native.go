@@ -39,6 +39,14 @@ const EventAddWorkspace = "workspace:add"
 // to search: the page opens its palette.
 const EventSearch = "palette:open"
 
+// The events sent to the page when the user finds a text in it: opening the
+// find bar, going to the next match or the previous one.
+const (
+	EventFind         = "find:open"
+	EventFindNext     = "find:next"
+	EventFindPrevious = "find:previous"
+)
+
 // MaxLogMessage is the longest message of a page that Log keeps, in bytes:
 // longer ones are cut.
 const MaxLogMessage = 2000
@@ -586,6 +594,21 @@ func (n *Native) OpenNth(i int) {
 	}
 	n.open(EventOpenWorkspace, Open{Workspace: list[i].ID})
 }
+
+// Find opens the page's find bar, as ⌘F does.
+//
+//wails:ignore
+func (n *Native) Find() { n.open(EventFind, nil) }
+
+// FindNext goes to the find bar's next match, as ⌘G does.
+//
+//wails:ignore
+func (n *Native) FindNext() { n.open(EventFindNext, nil) }
+
+// FindPrevious goes to the find bar's previous match, as ⇧⌘G does.
+//
+//wails:ignore
+func (n *Native) FindPrevious() { n.open(EventFindPrevious, nil) }
 
 // Opened handles the user's answer to a notification:
 //   - a reply (a chat's) and the call's Answer and Decline go to the page

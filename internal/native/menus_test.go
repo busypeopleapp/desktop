@@ -100,6 +100,29 @@ func TestNative_AppMenus_Mac(t *testing.T) {
 	assert.Equal(t, 1, f.devTools)
 }
 
+func TestNative_AppMenus_Find(t *testing.T) {
+	var events []string
+	n, err := native.New(native.Options{
+		OS:        "darwin",
+		PrefsPath: filepath.Join(t.TempDir(), "preferences.json"),
+		Emit:      func(name string, _ any) { events = append(events, name) },
+		Focus:     func() {},
+	})
+	require.NoError(t, err)
+	edit := menu(t, n.AppMenus(), "Edit").Children
+
+	for _, tc := range []struct{ label, shortcut string }{
+		{"Find…", native.FindShortcut},
+		{"Find next", native.FindNextShortcut},
+		{"Find previous", native.FindPreviousShortcut},
+	} {
+		it := item(t, edit, tc.label)
+		assert.Equal(t, tc.shortcut, it.Accelerator)
+		it.OnClick()
+	}
+	assert.Equal(t, []string{native.EventFind, native.EventFindNext, native.EventFindPrevious}, events)
+}
+
 func TestNative_AppMenus_Linux(t *testing.T) {
 	f := newMenusFixture(t, "linux")
 	menus := f.native.AppMenus()
