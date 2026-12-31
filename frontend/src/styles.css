@@ -12,3 +12,14 @@ body {
     overflow: hidden;
     overscroll-behavior: none;
 }
+
+/* What the find bar found (find.ts), the same in light and dark. */
+::highlight(find-matches) {
+    background-color: #ffe27a;
+    color: #1c1917;
+}
+
+::highlight(find-current) {
+    background-color: #ff9632;
+    color: #1c1917;
+}

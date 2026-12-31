@@ -39,6 +39,13 @@ const (
 // DevToolsShortcut opens the developer console, as in browsers.
 const DevToolsShortcut = "CmdOrCtrl+Alt+I"
 
+// The shortcuts of finding a text in the page, as in browsers.
+const (
+	FindShortcut         = "CmdOrCtrl+F"
+	FindNextShortcut     = "CmdOrCtrl+G"
+	FindPreviousShortcut = "CmdOrCtrl+Shift+G"
+)
+
 // licensesPath is the Licenses page of a workspace, in its settings.
 const licensesPath = "/licences"
 
@@ -63,6 +70,9 @@ type MenuLabels struct {
 	PasteAndMatchStyle string `json:"pasteAndMatchStyle"`
 	Delete             string `json:"delete"`
 	SelectAll          string `json:"selectAll"`
+	Find               string `json:"find"`
+	FindNext           string `json:"findNext"`
+	FindPrevious       string `json:"findPrevious"`
 	View               string `json:"view"`
 	Reload             string `json:"reload"`
 	ActualSize         string `json:"actualSize"`
@@ -125,6 +135,10 @@ func (n *Native) AppMenus() []Item {
 			{Label: m.PasteAndMatchStyle, Role: RolePasteAndMatchStyle},
 			{Label: m.Delete, Role: RoleDelete},
 			{Label: m.SelectAll, Role: RoleSelectAll},
+			{Separator: true},
+			{Label: m.Find, Accelerator: FindShortcut, OnClick: n.Find},
+			{Label: m.FindNext, Accelerator: FindNextShortcut, OnClick: n.FindNext},
+			{Label: m.FindPrevious, Accelerator: FindPreviousShortcut, OnClick: n.FindPrevious},
 		}})
 	} else {
 		menus = append(menus, Item{Label: m.File, Children: []Item{
@@ -256,6 +270,9 @@ func englishMenuLabels() MenuLabels {
 		PasteAndMatchStyle: "Paste and match style",
 		Delete:             "Delete",
 		SelectAll:          "Select all",
+		Find:               "Find…",
+		FindNext:           "Find next",
+		FindPrevious:       "Find previous",
 		View:               "View",
 		Reload:             "Reload",
 		ActualSize:         "Actual size",

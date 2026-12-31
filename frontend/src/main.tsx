@@ -7,6 +7,7 @@ import { applyTheme } from '@busypeople/ui/hooks/theme/context';
 import { CallWindow } from '@desktop/call-window';
 import { saveDownloadsInGo } from '@desktop/downloads';
 import { keepPageDrops } from '@desktop/drops';
+import { FindBar } from '@desktop/find-bar';
 import { openLinksInBrowser } from '@desktop/links';
 import { watchMediaRefusals } from '@desktop/media';
 import { MediaBlockedDialog } from '@desktop/media-blocked-dialog';
@@ -59,6 +60,7 @@ createRoot(document.getElementById('root')!, {
 }).render(
     <>
         {callWindow ? <CallWindow /> : <Shell />}
+        {!callWindow && <FindBar />}
         <MediaBlockedDialog />
     </>,
 );

@@ -280,6 +280,10 @@ func newMainWindow(app *application.App, nat *native.Native, quitting *atomic.Bo
 	for i := range native.MaxShortcuts {
 		keys["CmdOrCtrl+"+strconv.Itoa(i+1)] = func(application.Window) { nat.OpenNth(i) }
 	}
+	// Finding a text in the page, which the webview has nothing for.
+	keys[native.FindShortcut] = func(application.Window) { nat.Find() }
+	keys[native.FindNextShortcut] = func(application.Window) { nat.FindNext() }
+	keys[native.FindPreviousShortcut] = func(application.Window) { nat.FindPrevious() }
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Name:      "main",
 		Title:     productName,

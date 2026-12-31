@@ -19,7 +19,8 @@ msgstr ""
 msgid "The call couldn’t start. Try again in a moment."
 msgstr "L’appel n’a pas pu démarrer. Réessayez dans un instant."
 
-#: src/call-window.tsx:148 src/media-blocked-dialog.tsx:68
+#: src/call-window.tsx:148 src/find-bar.tsx:290 src/find-bar.tsx:293
+#: src/media-blocked-dialog.tsx:68
 msgid "Close"
 msgstr "Fermer"
 
@@ -55,6 +56,26 @@ msgstr "Annuler"
 #: src/customize-workspace.tsx:111
 msgid "Save"
 msgstr "Enregistrer"
+
+#: src/find-bar.tsx:210
+msgid "%s of %s"
+msgstr "%s sur %s"
+
+#: src/find-bar.tsx:211
+msgid "No results"
+msgstr "Aucun résultat"
+
+#: src/find-bar.tsx:215 src/find-bar.tsx:232 src/find-bar.tsx:241
+msgid "Find in page"
+msgstr "Rechercher dans la page"
+
+#: src/find-bar.tsx:268 src/find-bar.tsx:272
+msgid "Previous match"
+msgstr "Résultat précédent"
+
+#: src/find-bar.tsx:279 src/find-bar.tsx:283
+msgid "Next match"
+msgstr "Résultat suivant"
 
 #: src/media-blocked-dialog.tsx:34
 msgid ""
@@ -166,176 +187,188 @@ msgid "File"
 msgstr "Fichier"
 
 #: src/menu-bar.ts:33
+msgid "Find…"
+msgstr "Rechercher…"
+
+#: src/menu-bar.ts:34
+msgid "Find next"
+msgstr "Rechercher le suivant"
+
+#: src/menu-bar.ts:35
+msgid "Find previous"
+msgstr "Rechercher le précédent"
+
+#: src/menu-bar.ts:36
 msgid "Full screen"
 msgstr "Plein écran"
 
-#: src/menu-bar.ts:34
+#: src/menu-bar.ts:37
 msgid "Help"
 msgstr "Aide"
 
-#: src/menu-bar.ts:35
+#: src/menu-bar.ts:38
 msgid "Hide BusyPeople"
 msgstr "Masquer BusyPeople"
 
-#: src/menu-bar.ts:36
+#: src/menu-bar.ts:39
 msgid "Hide others"
 msgstr "Masquer les autres"
 
-#: src/menu-bar.ts:37
+#: src/menu-bar.ts:40
 msgid "Third-party licenses"
 msgstr "Licences tierces"
 
-#: src/menu-bar.ts:38
+#: src/menu-bar.ts:41
 msgid "Minimize"
 msgstr "Réduire"
 
-#: src/menu-bar.ts:39
+#: src/menu-bar.ts:42
 msgid "Paste"
 msgstr "Coller"
 
-#: src/menu-bar.ts:40
+#: src/menu-bar.ts:43
 msgid "Paste and match style"
 msgstr "Coller et adapter le style"
 
-#: src/menu-bar.ts:41
+#: src/menu-bar.ts:44
 msgid "Redo"
 msgstr "Rétablir"
 
-#: src/menu-bar.ts:42
+#: src/menu-bar.ts:45
 msgid "Reload"
 msgstr "Recharger"
 
-#: src/menu-bar.ts:43
+#: src/menu-bar.ts:46
 msgid "Report a problem…"
 msgstr "Signaler un problème…"
 
-#: src/menu-bar.ts:44
+#: src/menu-bar.ts:47
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: src/menu-bar.ts:45
+#: src/menu-bar.ts:48
 msgid "Services"
 msgstr "Services"
 
-#: src/menu-bar.ts:46
+#: src/menu-bar.ts:49
 msgid "Show all"
 msgstr "Tout afficher"
 
-#: src/menu-bar.ts:47
+#: src/menu-bar.ts:50
 msgid "Show the logs"
 msgstr "Afficher les journaux"
 
-#: src/menu-bar.ts:48
+#: src/menu-bar.ts:51
 msgid "Undo"
 msgstr "Annuler"
 
-#: src/menu-bar.ts:49
+#: src/menu-bar.ts:52
 msgid "View"
 msgstr "Présentation"
 
-#: src/menu-bar.ts:50
+#: src/menu-bar.ts:53
 msgid "BusyPeople website"
 msgstr "Site web de BusyPeople"
 
-#: src/menu-bar.ts:51
+#: src/menu-bar.ts:54
 msgid "Window"
 msgstr "Fenêtre"
 
-#: src/menu-bar.ts:52
+#: src/menu-bar.ts:55
 msgid "Zoom"
 msgstr "Zoom"
 
-#: src/menu-bar.ts:53
+#: src/menu-bar.ts:56
 msgid "Zoom in"
 msgstr "Zoom avant"
 
-#: src/menu-bar.ts:54
+#: src/menu-bar.ts:57
 msgid "Zoom out"
 msgstr "Zoom arrière"
 
-#: src/menu-bar.ts:57
+#: src/menu-bar.ts:60
 msgctxt "call-notification"
 msgid "Answer"
 msgstr "Décrocher"
 
-#: src/menu-bar.ts:58
+#: src/menu-bar.ts:61
 msgid "Decline"
 msgstr "Refuser"
 
-#: src/menu-bar.ts:59
+#: src/menu-bar.ts:62
 msgid "Reply"
 msgstr "Répondre"
 
-#: src/menu-bar.ts:60
+#: src/menu-bar.ts:63
 msgid "Message"
 msgstr "Message"
 
-#: src/menu-bar.ts:62
+#: src/menu-bar.ts:65
 msgid "Online"
 msgstr "En ligne"
 
-#: src/menu-bar.ts:63
+#: src/menu-bar.ts:66
 msgid "Open BusyPeople"
 msgstr "Ouvrir BusyPeople"
 
-#: src/menu-bar.ts:64
+#: src/menu-bar.ts:67
 msgid "Pause notifications"
 msgstr "Suspendre les notifications"
 
-#: src/menu-bar.ts:65
+#: src/menu-bar.ts:68
 msgid "Notifications paused until tomorrow"
 msgstr "Notifications suspendues jusqu’à demain"
 
-#: src/menu-bar.ts:66
+#: src/menu-bar.ts:69
 msgid "Notifications paused until %s"
 msgstr "Notifications suspendues jusqu’à %s"
 
-#: src/menu-bar.ts:67
+#: src/menu-bar.ts:70
 msgid "For an hour"
 msgstr "Pendant une heure"
 
-#: src/menu-bar.ts:68
+#: src/menu-bar.ts:71
 msgid "Until tomorrow"
 msgstr "Jusqu’à demain"
 
-#: src/menu-bar.ts:69
+#: src/menu-bar.ts:72
 msgid "Quit BusyPeople"
 msgstr "Quitter BusyPeople"
 
-#: src/menu-bar.ts:70 src/rail.tsx:190 src/rail.tsx:196
+#: src/menu-bar.ts:73 src/rail.tsx:190 src/rail.tsx:196
 #: src/update-required.tsx:58
 msgid "Restart to update to %s"
 msgstr "Redémarrer pour passer à la version %s"
 
-#: src/menu-bar.ts:71
+#: src/menu-bar.ts:74
 msgid "Resume notifications"
 msgstr "Reprendre les notifications"
 
-#: src/menu-bar.ts:72
+#: src/menu-bar.ts:75
 msgid "Search BusyPeople…"
 msgstr "Rechercher dans BusyPeople…"
 
-#: src/menu-bar.ts:73
+#: src/menu-bar.ts:76
 msgid "Show in Dock"
 msgstr "Afficher dans le Dock"
 
-#: src/menu-bar.ts:74
+#: src/menu-bar.ts:77
 msgid "%s (signed out)"
 msgstr "%s (déconnecté)"
 
-#: src/menu-bar.ts:75
+#: src/menu-bar.ts:78
 msgid "Open at login"
 msgstr "Ouvrir à l’ouverture de session"
 
-#: src/menu-bar.ts:76
+#: src/menu-bar.ts:79
 msgid "Status: %s"
 msgstr "Statut : %s"
 
-#: src/menu-bar.ts:77
+#: src/menu-bar.ts:80
 msgid "Couldn’t check for updates"
 msgstr "Impossible de rechercher des mises à jour"
 
-#: src/menu-bar.ts:78
+#: src/menu-bar.ts:81
 msgid "BusyPeople is up to date"
 msgstr "BusyPeople est à jour"
 
