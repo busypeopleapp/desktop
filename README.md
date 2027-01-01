@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset=".github/assets/banner-mobile.png">
+    <img src=".github/assets/banner.png" alt="BusyPeople Desktop: all your workspaces in one app, for macOS, Windows and Linux">
+  </picture>
+</p>
+
 # BusyPeople desktop
 
 BusyPeople's desktop app for macOS, Windows and Linux, built with [Wails](https://v3.wails.io). It shows the pages of [`@busypeople/app`](https://github.com/busypeopleapp/web) and connects to any BusyPeople instance, hosted by BusyPeople or by you.
