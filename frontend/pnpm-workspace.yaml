@@ -5,6 +5,8 @@ allowBuilds:
 overrides:
   mermaid>katex: ^0.19.4
   minimatch@10: ^11.0.10
+  # Draws PDFs in Node.js: the app only shows them in its page.
+  'pdfjs-dist>@napi-rs/canvas': '-'
 peerDependencyRules:
   allowedVersions:
     eslint-plugin-react>eslint: '10'
