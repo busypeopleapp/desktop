@@ -197,7 +197,7 @@ export function Rail({
                                 'Restart to update to %s',
                                 update.version ?? '',
                             )}
-                            className={cn('text-primary')}
+                            className={cn('text-link')}
                             size="icon"
                             variant="ghost"
                             // A failure: Go logs it, says it in the

@@ -17,11 +17,11 @@
         "license-check": "tsx scripts/licenses.ts check"
     },
     "dependencies": {
-        "@busypeople/app": "1.21.0",
-        "@busypeople/lib": "1.21.0",
-        "@busypeople/locales": "1.21.0",
-        "@busypeople/server": "1.21.0",
-        "@busypeople/ui": "1.21.0",
+        "@busypeople/app": "1.22.1",
+        "@busypeople/lib": "1.22.1",
+        "@busypeople/locales": "1.22.1",
+        "@busypeople/server": "1.22.1",
+        "@busypeople/ui": "1.22.1",
         "@dnd-kit/core": "^6.3.1",
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
@@ -34,9 +34,9 @@
         "tslog": "^5.5.1"
     },
     "devDependencies": {
-        "@busypeople/eslint-config": "1.21.0",
-        "@busypeople/githooks": "1.21.0",
-        "@busypeople/tsconfig": "1.21.0",
+        "@busypeople/eslint-config": "1.22.1",
+        "@busypeople/githooks": "1.22.1",
+        "@busypeople/tsconfig": "1.22.1",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26.6.6",
         "@types/react": "^19.3.0",
